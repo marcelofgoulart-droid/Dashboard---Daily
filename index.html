@@ -4,6 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#111827">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E %3Cpath d=%22M39.8 7.5c-9.2 2.2-17.4 9.1-21.1 18.1l-2.2 7.1 14.8 14.8 7.1-2.2c9-3.7 15.9-11.9 18.1-21.1 1.4-5.7 1.7-11.6 1.4-16.7-5.1-.3-11 .0-16.1 1.4Z%22 fill=%22%2316A34A%22/%3E %3Cpath d=%22m17.1 31.1-7.2 2.1-4.1 10.5 14.6-2.2M32.9 46.9l-2.1 7.2-10.5 4.1 2.2-14.6%22 fill=%22%2315803D%22/%3E %3Ccircle cx=%2241.2%22 cy=%2222.8%22 r=%226.2%22 fill=%22%23DCFCE7%22 stroke=%22%23166534%22 stroke-width=%222.5%22/%3E %3Cpath d=%22M17.5 42.1c-1.1 4.5-4.2 8.4-8.5 10.4 5.8 1.2 11.2-1.7 13.3-6.9%22 fill=%22%23F59E0B%22/%3E %3Cpath d=%22M24.4 47.6c-1.2 4.1-4.2 7.4-8.1 9.1 5.4 1.1 10.2-1.6 12.1-6.3%22 fill=%22%23FBBF24%22/%3E %3C/svg%3E">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E %3Cpath d=%22M39.8 7.5c-9.2 2.2-17.4 9.1-21.1 18.1l-2.2 7.1 14.8 14.8 7.1-2.2c9-3.7 15.9-11.9 18.1-21.1 1.4-5.7 1.7-11.6 1.4-16.7-5.1-.3-11 .0-16.1 1.4Z%22 fill=%22%2316A34A%22/%3E %3Cpath d=%22m17.1 31.1-7.2 2.1-4.1 10.5 14.6-2.2M32.9 46.9l-2.1 7.2-10.5 4.1 2.2-14.6%22 fill=%22%2315803D%22/%3E %3Ccircle cx=%2241.2%22 cy=%2222.8%22 r=%226.2%22 fill=%22%23DCFCE7%22 stroke=%22%23166534%22 stroke-width=%222.5%22/%3E %3Cpath d=%22M17.5 42.1c-1.1 4.5-4.2 8.4-8.5 10.4 5.8 1.2 11.2-1.7 13.3-6.9%22 fill=%22%23F59E0B%22/%3E %3Cpath d=%22M24.4 47.6c-1.2 4.1-4.2 7.4-8.1 9.1 5.4 1.1 10.2-1.6 12.1-6.3%22 fill=%22%23FBBF24%22/%3E %3C/svg%3E">
 <title>Meu Organizador</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -87,17 +89,32 @@ body{font-size:15px;line-height:1.5}
  .bottom-nav button{font-size:10px}
 }
 
+
+/* Identidade visual: foguete verde */
+.brandmark{
+  background:linear-gradient(145deg,#DCFCE7 0%,#BBF7D0 100%) !important;
+  color:#15803D !important;
+  border:1px solid rgba(22,163,74,.14);
+  box-shadow:0 3px 10px rgba(22,163,74,.12);
+}
+.brandmark svg{width:27px;height:27px;display:block}
+
 </style>
 </head>
 <body>
 <div class="app">
 <aside class="sidebar" id="sidebar">
- <div class="brand"><div class="brandmark">M</div><div><strong>Meu Organizador</strong><small>GESTÃO PESSOAL</small></div></div>
+ <div class="brand"><div class="brandmark" aria-label="Logo Meu Organizador"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+<path d="M39.8 7.5c-9.2 2.2-17.4 9.1-21.1 18.1l-2.2 7.1 14.8 14.8 7.1-2.2c9-3.7 15.9-11.9 18.1-21.1 1.4-5.7 1.7-11.6 1.4-16.7-5.1-.3-11 .0-16.1 1.4Z" fill="#16A34A"/>
+<path d="m17.1 31.1-7.2 2.1-4.1 10.5 14.6-2.2M32.9 46.9l-2.1 7.2-10.5 4.1 2.2-14.6" fill="#15803D"/>
+<circle cx="41.2" cy="22.8" r="6.2" fill="#DCFCE7" stroke="#166534" stroke-width="2.5"/>
+<path d="M17.5 42.1c-1.1 4.5-4.2 8.4-8.5 10.4 5.8 1.2 11.2-1.7 13.3-6.9" fill="#F59E0B"/>
+<path d="M24.4 47.6c-1.2 4.1-4.2 7.4-8.1 9.1 5.4 1.1 10.2-1.6 12.1-6.3" fill="#FBBF24"/>
+</svg></div><div><strong>Meu Organizador</strong><small>GESTÃO PESSOAL</small></div></div>
  <div class="nav-label">CENTRAL DE COMANDO</div>
  <nav class="nav">
   <button class="active" data-page="overview"><span class="ico">▦</span>Visão geral</button>
   <button data-page="calendar"><span class="ico">▣</span>Agenda e calendário</button>
-  <button data-page="reports"><span class="ico">▥</span>Relatórios</button>
  </nav>
  <div class="nav-label">MINHAS ATIVIDADES</div>
  <nav class="nav">
@@ -154,7 +171,7 @@ body{font-size:15px;line-height:1.5}
  <section class="content" id="page-goals"><div class="section-toolbar"><p class="muted">Acompanhe objetivos pessoais e profissionais.</p><button class="btn primary" data-add="goal">＋ Nova meta</button></div><div id="goals-list" class="grid category-grid"></div></section>
  <section class="content" id="page-notes"><div class="section-toolbar"><p class="muted">Ideias, lembretes e informações importantes.</p><button class="btn primary" data-add="note">＋ Nova anotação</button></div><div id="notes-list" class="grid category-grid"></div></section>
  <section class="content" id="page-history"><div class="section-toolbar"><p class="muted">Registro das atividades finalizadas.</p><select class="field" id="history-filter"><option value="all">Todas as categorias</option><option value="house">Casa</option><option value="work">Trabalho</option></select></div><div id="history-list"></div></section>
- <section class="content" id="page-reports"><div class="grid stats"><div class="card stat"><div><div class="label">Total de tarefas</div><div class="value" id="report-total">0</div></div></div><div class="card stat"><div><div class="label">Concluídas</div><div class="value green" id="report-done">0</div></div></div><div class="card stat"><div><div class="label">Taxa de conclusão</div><div class="value" id="report-rate">0%</div></div></div><div class="card stat"><div><div class="label">Em atraso</div><div class="value red" id="report-late">0</div></div></div></div><div class="grid overview-grid"><div class="card"><div class="card-head"><h3>Tarefas por área</h3></div><div id="report-categories"></div></div><div class="card"><div class="card-head"><h3>Resumo de compras</h3></div><div id="report-purchases"></div></div></div></section>
+
  <section class="content" id="page-settings"><div class="card" style="max-width:760px"><div class="card-head"><h3>Preferências de aparência</h3></div><p class="muted">Escolha como deseja visualizar o painel.</p><div class="filters"><button class="btn" data-theme-choice="light">☀ Tema claro</button><button class="btn" data-theme-choice="dark">☾ Tema escuro</button><button class="btn" data-theme-choice="system">◐ Seguir sistema</button></div><hr style="border:0;border-top:1px solid var(--line);margin:22px 0"><div class="card-head"><h3>Conexão com Supabase</h3><span class="pill" id="settings-connection">Não configurado</span></div><p class="muted">Configure o projeto Supabase para salvar e sincronizar seus dados na nuvem.</p><div class="form-grid"><div class="form-group full"><label>URL do projeto Supabase</label><input id="sb-url" placeholder="https://seu-projeto.supabase.co"></div><div class="form-group full"><label>Chave publishable / anon</label><input id="sb-key" placeholder="sb_publishable_... ou chave anon"></div></div><div class="filters" style="margin-top:13px"><button class="btn primary" id="connectSb">Conectar</button><button class="btn" id="disconnectSb">Desconectar</button></div><div class="notice">Use somente a chave pública publishable/anon no navegador. Nunca coloque a service_role neste arquivo.</div><h3 style="font:700 14px Manrope;margin-top:24px">SQL de configuração do banco</h3><p class="muted">Execute este SQL no SQL Editor do Supabase antes de conectar.</p><pre class="codebox" id="sql-code">create table if not exists public.organizer_items (
   id uuid primary key default gen_random_uuid(),
   user_id uuid not null references auth.users(id) on delete cascade,
@@ -186,7 +203,7 @@ const today=()=>new Date().toISOString().slice(0,10);
 const uid=()=>crypto.randomUUID?crypto.randomUUID():String(Date.now()+Math.random());
 const money=n=>Number(n||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
 const dateBR=d=>d?new Date(d+'T12:00:00').toLocaleDateString('pt-BR'):'Sem data';
-const titles={overview:'Visão geral',calendar:'Agenda e calendário',reports:'Relatórios',house:'Casa',work:'Trabalho',shopping:'Compras',grocery:'Supermercado',routines:'Rotinas',goals:'Metas e objetivos',notes:'Anotações',history:'Histórico',settings:'Configurações'};
+const titles={overview:'Visão geral',calendar:'Agenda e calendário',house:'Casa',work:'Trabalho',shopping:'Compras',grocery:'Supermercado',routines:'Rotinas',goals:'Metas e objetivos',notes:'Anotações',history:'Histórico',settings:'Configurações'};
 const areaNames={house:'Casa',work:'Trabalho',shopping:'Compras',grocery:'Supermercado',routine:'Rotina',goal:'Meta',note:'Anotação'};
 let items=[],currentPage='overview',editId=null,formType='house',calendarDate=new Date(),selectedDate=today(),views={house:'list',work:'list'},sb=null,user=null,mode='demo',groceryListId='active';
 const demoKey='organizador-demo-items-v1';
@@ -233,7 +250,6 @@ function renderRoutines(){let a=items.filter(x=>x.type==='routine');$('#routines
 function renderGoals(){let a=items.filter(x=>x.type==='goal');$('#goals-list').innerHTML=a.length?a.map(x=>`<div class="card"><div class="card-head"><h3>${esc(x.title)}</h3><button class="mini-btn" data-edit="${x.id}">✎</button></div><p class="muted">${esc(x.category||'')}</p><div class="progress-meta"><span>Progresso</span><b>${x.progress||0}%</b></div><div class="progressline"><span style="width:${Math.min(100,Number(x.progress)||0)}%"></span></div><small class="muted">Prazo: ${dateBR(x.date)}</small><button class="mini-btn" data-delete="${x.id}" style="float:right">Excluir</button></div>`).join(''):'<div class="card empty">Nenhuma meta cadastrada.</div>'}
 function renderNotes(){let a=items.filter(x=>x.type==='note');$('#notes-list').innerHTML=a.length?a.map(x=>`<div class="card"><div class="card-head"><h3>${esc(x.title)}</h3><div><button class="mini-btn" data-edit="${x.id}">✎</button><button class="mini-btn" data-delete="${x.id}">×</button></div></div><p class="muted">${esc(x.description||'')}</p><small class="muted">${esc(x.category||'Geral')}</small></div>`).join(''):'<div class="card empty">Nenhuma anotação cadastrada.</div>'}
 function renderHistory(){let a=items.filter(x=>['house','work'].includes(x.type)&&x.status==='done'),f=$('#history-filter')?.value||'all';if(f!=='all')a=a.filter(x=>x.type===f);$('#history-list').innerHTML=a.length?'<div class="card table-card">'+a.map(x=>`<div class="table-item" style="grid-template-columns:2fr 1fr 1fr"><div><strong>${esc(x.title)}</strong></div><div>${areaNames[x.type]}</div><div>${dateBR(x.date)}</div></div>`).join('')+'</div>':'<div class="card empty">Ainda não há atividades concluídas.</div>'}
-function renderReports(){let a=items.filter(x=>['house','work'].includes(x.type)),done=a.filter(x=>x.status==='done').length,late=a.filter(x=>x.date&&x.date<today()&&x.status!=='done').length;$('#report-total').textContent=a.length;$('#report-done').textContent=done;$('#report-rate').textContent=(a.length?Math.round(done/a.length*100):0)+'%';$('#report-late').textContent=late;$('#report-categories').innerHTML=['house','work'].map(t=>{let n=a.filter(x=>x.type===t).length;return `<div class="progress-meta"><span>${areaNames[t]}</span><b>${n}</b></div><div class="progressline" style="margin-bottom:13px"><span style="width:${a.length?n/a.length*100:0}%;background:${t==='house'?'var(--green)':'var(--blue)'}"></span></div>`}).join('');let s=items.filter(x=>x.type==='shopping');$('#report-purchases').innerHTML=`<div class="progress-meta"><span>Compras planejadas</span><b>${s.length}</b></div><div class="progress-meta"><span>Valor estimado</span><b>${money(s.reduce((n,x)=>n+Number(x.price||0),0))}</b></div><div class="progress-meta"><span>Compras realizadas</span><b>${s.filter(x=>x.status==='Comprado').length}</b></div>`}
 function toggleTask(id){let x=items.find(i=>i.id===id);if(!x)return;x.status=x.status==='done'?'todo':'done';x.completed_at=x.status==='done'?new Date().toISOString():null;persist(x,true).then(render)}
 function toggleGrocery(id){let x=items.find(i=>i.id===id);if(!x)return;x.status=x.status==='bought'?'pending':'bought';if(x.status==='bought'&&!x.paid)x.paid=x.price||0;persist(x,true).then(render)}
 document.addEventListener('click',e=>{let p=e.target.closest('[data-page]');if(p)switchPage(p.dataset.page);let go=e.target.closest('[data-go]');if(go)switchPage(go.dataset.go);let add=e.target.closest('[data-add]');if(add)openModal(add.dataset.add);let edit=e.target.closest('[data-edit]');if(edit){let x=items.find(i=>i.id===edit.dataset.edit);if(x)openModal(x.type,x.id)}let del=e.target.closest('[data-delete]');if(del)removeItem(del.dataset.delete);let tog=e.target.closest('[data-toggle]');if(tog)toggleTask(tog.dataset.toggle);let gro=e.target.closest('[data-grocery]');if(gro)toggleGrocery(gro.dataset.grocery);let day=e.target.closest('[data-day]');if(day){selectedDate=day.dataset.day;renderCalendar()}let view=e.target.closest('[data-view]');if(view){views[view.dataset.area]=view.dataset.view;$$(`[data-area="${view.dataset.area}"]`).forEach(b=>b.classList.toggle('active',b===view));renderTasks(view.dataset.area)}let th=e.target.closest('[data-theme-choice]');if(th)setTheme(th.dataset.themeChoice)});
