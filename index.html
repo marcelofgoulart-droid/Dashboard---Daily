@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/appwrite@30.1.0"></script>
 <style>
 :root{--bg:#f4f6fa;--surface:#fff;--surface2:#f8fafc;--text:#172033;--muted:#738096;--line:#e6eaf0;--primary:#5268d8;--primary-soft:#eef0ff;--green:#239b75;--green-soft:#e8f7f1;--blue:#3979d8;--blue-soft:#eaf2ff;--orange:#c98232;--orange-soft:#fff4e7;--purple:#8862c6;--purple-soft:#f3edff;--red:#d65b65;--red-soft:#fff0f1;--shadow:0 8px 28px rgba(28,39,65,.06);--radius:16px}
 [data-theme=dark]{--bg:#101522;--surface:#171f2e;--surface2:#1d2738;--text:#edf2fa;--muted:#9aa8bc;--line:#2b374a;--primary:#8795ff;--primary-soft:#292f50;--green:#62c8a2;--green-soft:#203b37;--blue:#79aaff;--blue-soft:#20344f;--orange:#e5ad68;--orange-soft:#443526;--purple:#b69ae9;--purple-soft:#342a4b;--red:#f08a92;--red-soft:#462a32;--shadow:0 8px 28px rgba(0,0,0,.18)}
@@ -172,25 +172,7 @@ body{font-size:15px;line-height:1.5}
  <section class="content" id="page-notes"><div class="section-toolbar"><p class="muted">Ideias, lembretes e informações importantes.</p><button class="btn primary" data-add="note">＋ Nova anotação</button></div><div id="notes-list" class="grid category-grid"></div></section>
  <section class="content" id="page-history"><div class="section-toolbar"><p class="muted">Registro das atividades finalizadas.</p><select class="field" id="history-filter"><option value="all">Todas as categorias</option><option value="house">Casa</option><option value="work">Trabalho</option></select></div><div id="history-list"></div></section>
 
- <section class="content" id="page-settings"><div class="card" style="max-width:760px"><div class="card-head"><h3>Preferências de aparência</h3></div><p class="muted">Escolha como deseja visualizar o painel.</p><div class="filters"><button class="btn" data-theme-choice="light">☀ Tema claro</button><button class="btn" data-theme-choice="dark">☾ Tema escuro</button><button class="btn" data-theme-choice="system">◐ Seguir sistema</button></div><hr style="border:0;border-top:1px solid var(--line);margin:22px 0"><div class="card-head"><h3>Conexão com Supabase</h3><span class="pill" id="settings-connection">Não configurado</span></div><p class="muted">Configure o projeto Supabase para salvar e sincronizar seus dados na nuvem.</p><div class="form-grid"><div class="form-group full"><label>URL do projeto Supabase</label><input id="sb-url" placeholder="https://seu-projeto.supabase.co"></div><div class="form-group full"><label>Chave publishable / anon</label><input id="sb-key" placeholder="sb_publishable_... ou chave anon"></div></div><div class="filters" style="margin-top:13px"><button class="btn primary" id="connectSb">Conectar</button><button class="btn" id="disconnectSb">Desconectar</button></div><div class="notice">Use somente a chave pública publishable/anon no navegador. Nunca coloque a service_role neste arquivo.</div><h3 style="font:700 14px Manrope;margin-top:24px">SQL de configuração do banco</h3><p class="muted">Execute este SQL no SQL Editor do Supabase antes de conectar.</p><pre class="codebox" id="sql-code">create table if not exists public.organizer_items (
-  id uuid primary key default gen_random_uuid(),
-  user_id uuid not null references auth.users(id) on delete cascade,
-  item_type text not null,
-  payload jsonb not null default '{}'::jsonb,
-  created_at timestamptz not null default now(),
-  updated_at timestamptz not null default now()
-);
-alter table public.organizer_items enable row level security;
-create policy "Users can read own items" on public.organizer_items
-for select to authenticated using ((select auth.uid()) = user_id);
-create policy "Users can insert own items" on public.organizer_items
-for insert to authenticated with check ((select auth.uid()) = user_id);
-create policy "Users can update own items" on public.organizer_items
-for update to authenticated using ((select auth.uid()) = user_id)
-with check ((select auth.uid()) = user_id);
-create policy "Users can delete own items" on public.organizer_items
-for delete to authenticated using ((select auth.uid()) = user_id);
-grant select, insert, update, delete on public.organizer_items to authenticated;</pre><button class="btn" id="copySql" style="margin-top:9px">Copiar SQL</button><hr style="border:0;border-top:1px solid var(--line);margin:22px 0"><div class="card-head"><h3>Conta</h3></div><div class="filters"><button class="btn" id="authBtn">Entrar / criar conta</button><button class="btn" id="signOutBtn">Sair</button></div></div></section>
+ <section class="content" id="page-settings"><div class="card" style="max-width:760px"><div class="card-head"><h3>Preferências de aparência</h3></div><p class="muted">Escolha como deseja visualizar o painel.</p><div class="filters"><button class="btn" data-theme-choice="light">☀ Tema claro</button><button class="btn" data-theme-choice="dark">☾ Tema escuro</button><button class="btn" data-theme-choice="system">◐ Seguir sistema</button></div><hr style="border:0;border-top:1px solid var(--line);margin:22px 0"><div class="card-head"><h3>Sincronização com Appwrite</h3><span class="pill" id="settings-connection">Modo local</span></div><p class="muted">Sua conta Appwrite mantém tarefas, compras, rotinas, metas e anotações sincronizadas entre dispositivos.</p><div class="notice" style="margin-bottom:14px">Projeto: <b>Meu Organizador</b><br>Endpoint: <code>https://nyc.cloud.appwrite.io/v1</code><br>Database: <code>organizador_db</code><br>Table: <code>organizer_items</code></div><div class="filters"><button class="btn primary" id="authBtn">Entrar / criar conta</button><button class="btn" id="signOutBtn">Sair da conta</button><button class="btn" id="syncNowBtn">Sincronizar agora</button></div><p class="muted" id="sync-status" style="margin-top:12px">Os dados ainda estão armazenados neste navegador.</p><hr style="border:0;border-top:1px solid var(--line);margin:22px 0"><div class="card-head"><h3>Dados locais</h3><span class="pill" id="local-count">0 registros</span></div><p class="muted">Ao entrar pela primeira vez, você poderá importar os registros que já estão salvos neste navegador. A importação não apaga os dados locais.</p><button class="btn" id="importLocalBtn" disabled>Importar dados locais para a nuvem</button><hr style="border:0;border-top:1px solid var(--line);margin:22px 0"><div class="card-head"><h3>Conta</h3><span class="pill" id="account-status">Desconectado</span></div><p class="muted">O cadastro e o login usam e-mail e senha do Appwrite. Não é necessária nenhuma API Key no navegador.</p></div></section>
 </main>
 </div>
 <nav class="bottom-nav" id="bottomNav"><button class="active" data-page="overview"><span>▦</span>Início</button><button data-page="house"><span>⌂</span>Casa</button><button data-page="work"><span>▣</span>Trabalho</button><button data-page="shopping"><span>◇</span>Compras</button><button data-page="grocery"><span>🛒</span>Mercado</button></nav>
@@ -205,7 +187,10 @@ const money=n=>Number(n||0).toLocaleString('pt-BR',{style:'currency',currency:'B
 const dateBR=d=>d?new Date(d+'T12:00:00').toLocaleDateString('pt-BR'):'Sem data';
 const titles={overview:'Visão geral',calendar:'Agenda e calendário',house:'Casa',work:'Trabalho',shopping:'Compras',grocery:'Supermercado',routines:'Rotinas',goals:'Metas e objetivos',notes:'Anotações',history:'Histórico',settings:'Configurações'};
 const areaNames={house:'Casa',work:'Trabalho',shopping:'Compras',grocery:'Supermercado',routine:'Rotina',goal:'Meta',note:'Anotação'};
-let items=[],currentPage='overview',editId=null,formType='house',calendarDate=new Date(),selectedDate=today(),views={house:'list',work:'list'},sb=null,user=null,mode='demo',groceryListId='active';
+let items=[],currentPage='overview',editId=null,formType='house',calendarDate=new Date(),selectedDate=today(),views={house:'list',work:'list'},appClient=null,account=null,tablesDB=null,user=null,mode='demo',groceryListId='active';
+const APPWRITE_ENDPOINT='https://nyc.cloud.appwrite.io/v1',APPWRITE_PROJECT_ID='6b2af1c40003089d975c',APPWRITE_DATABASE_ID='organizador_db',APPWRITE_TABLE_ID='organizer_items';
+const {Client,Account,TablesDB,ID,Query,Permission,Role}=window.Appwrite||{};
+function initAppwrite(){if(!Client||!Account||!TablesDB)throw new Error('SDK do Appwrite não carregou. Verifique sua conexão com a internet.');appClient=new Client().setEndpoint(APPWRITE_ENDPOINT).setProject(APPWRITE_PROJECT_ID);account=new Account(appClient);tablesDB=new TablesDB(appClient)}
 const demoKey='organizador-demo-items-v1';
 function loadDemo(){try{items=JSON.parse(localStorage.getItem(demoKey)||'[]')}catch{items=[]}}
 function saveDemo(){localStorage.setItem(demoKey,JSON.stringify(items))}
@@ -227,14 +212,68 @@ if(isGoal){field('category','Área',x?.category||'Pessoal','select',['Pessoal','
 if(isNote){field('category','Categoria',x?.category||'Geral');field('description','Anotação',x?.description||'','textarea',null,true)}
 if(type==='routine'){field('category','Categoria',x?.category||'Casa','select',[['Casa','Casa'],['Trabalho','Trabalho'],['Pessoal','Pessoal']]);field('recurrence','Frequência',x?.recurrence||'weekly','select',[['daily','Diária'],['weekly','Semanal'],['monthly','Mensal']]);field('date','Próxima data',x?.date||today(),'date');field('description','Observações',x?.description||'','textarea',null,true)}
 $('#formFields').innerHTML=f.join('');$('#modalBackdrop').classList.add('open')}
-$('#itemForm').addEventListener('submit',async e=>{e.preventDefault();let data=Object.fromEntries(new FormData(e.target).entries());if(!data.title?.trim()){toast('Informe um título.');return}if(data.price!==undefined)data.price=Number(data.price||0);if(data.paid!==undefined)data.paid=Number(data.paid||0);if(data.progress!==undefined)data.progress=Number(data.progress||0);let obj={...(editId?items.find(i=>i.id===editId):baseItem(formType)),...data,type:formType,updated_at:new Date().toISOString()};if(!editId)obj.id=uid();if(formType==='grocery'&&!obj.list_id)obj.list_id=groceryListId==='active'?getActiveGroceryListId():groceryListId;if(formType==='grocery'&&obj.status==='bought'&&!obj.bought_at)obj.bought_at=new Date().toISOString();if(editId){items=items.map(i=>i.id===editId?obj:i)}else items.unshift(obj);await persist(obj,!!editId);$('#modalBackdrop').classList.remove('open');e.target.reset();render();toast('Informação salva.')});
-async function persist(obj,update=false){if(mode==='cloud'&&sb&&user){let row={id:obj.id,user_id:user.id,item_type:obj.type,payload:obj,updated_at:new Date().toISOString()};let {error}=update?await sb.from('organizer_items').update(row).eq('id',obj.id):await sb.from('organizer_items').insert(row);if(error){toast('Erro ao sincronizar: '+error.message);return false}}else saveDemo();return true}
-async function removeItem(id){if(!confirm('Excluir este registro?'))return;items=items.filter(i=>i.id!==id);if(mode==='cloud'&&sb&&user){let {error}=await sb.from('organizer_items').delete().eq('id',id);if(error)toast(error.message)}else saveDemo();render();toast('Registro excluído.')}
-async function loadCloud(){if(!sb||!user)return;let {data,error}=await sb.from('organizer_items').select('*').order('created_at',{ascending:false});if(error){toast('Não foi possível carregar os dados: '+error.message);return}items=(data||[]).map(r=>({...r.payload,id:r.id,type:r.item_type}));render()}
-async function connectSupabase(){let url=$('#sb-url').value.trim(),key=$('#sb-key').value.trim();if(!url||!key){toast('Informe URL e chave pública.');return}try{sb=window.supabase.createClient(url,key);localStorage.setItem('organizador-sb-url',url);localStorage.setItem('organizador-sb-key',key);let {data,error}=await sb.auth.getSession();if(error)throw error;if(data.session){user=data.session.user;mode='cloud';await loadCloud();setConnected()}else{openAuth()} }catch(e){toast('Falha na conexão: '+e.message)}}
-function setConnected(){mode='cloud';$('#connection-label').textContent='Sincronizado na nuvem';$('#settings-connection').textContent='Conectado';$('#user-name').textContent=user?.email||'Conta conectada';$('#avatar').textContent=(user?.email||'M').charAt(0).toUpperCase()}
-function openAuth(){let email=prompt('E-mail para entrar ou criar conta:');if(!email)return;let password=prompt('Senha:');if(!password)return;(async()=>{let {data,error}=await sb.auth.signInWithPassword({email,password});if(error){let create=confirm('Não foi possível entrar. Deseja criar uma conta com estes dados?');if(create){let r=await sb.auth.signUp({email,password});if(r.error)toast(r.error.message);else toast('Cadastro enviado. Verifique seu e-mail, se a confirmação estiver habilitada.')}else toast(error.message);return}user=data.user;await loadCloud();setConnected();toast('Conectado à nuvem.')})()}
-async function disconnect(){if(sb)await sb.auth.signOut();sb=null;user=null;mode='demo';loadDemo();$('#connection-label').textContent='Modo de demonstração';$('#settings-connection').textContent='Não conectado';render();toast('Desconectado.')}
+$('#itemForm').addEventListener('submit',async e=>{e.preventDefault();let data=Object.fromEntries(new FormData(e.target).entries());if(!data.title?.trim()){toast('Informe um título.');return}if(data.price!==undefined)data.price=Number(data.price||0);if(data.paid!==undefined)data.paid=Number(data.paid||0);if(data.progress!==undefined)data.progress=Number(data.progress||0);let obj={...(editId?items.find(i=>i.id===editId):baseItem(formType)),...data,type:formType,updated_at:new Date().toISOString()};if(!editId)obj.id=uid();if(formType==='grocery'&&!obj.list_id)obj.list_id=groceryListId==='active'?getActiveGroceryListId():groceryListId;if(formType==='grocery'&&obj.status==='bought'&&!obj.bought_at)obj.bought_at=new Date().toISOString();if(editId){items=items.map(i=>i.id===editId?obj:i)}else items.unshift(obj);const saved=await persist(obj,!!editId);$('#modalBackdrop').classList.remove('open');e.target.reset();render();if(saved)toast('Informação salva.');});
+async function persist(obj,update=false){
+  if(mode==='cloud'&&tablesDB&&user){
+    try{
+      const data={owner_id:user.$id,item_type:obj.type,title:String(obj.title||''),payload:JSON.stringify(obj)};
+      if(update){await tablesDB.updateRow({databaseId:APPWRITE_DATABASE_ID,tableId:APPWRITE_TABLE_ID,rowId:obj.id,data});}
+      else{await tablesDB.createRow({databaseId:APPWRITE_DATABASE_ID,tableId:APPWRITE_TABLE_ID,rowId:obj.id||ID.unique(),data,permissions:[Permission.read(Role.user(user.$id)),Permission.update(Role.user(user.$id)),Permission.delete(Role.user(user.$id))]});}
+      $('#sync-status').textContent='Última sincronização: '+new Date().toLocaleString('pt-BR');
+      return true;
+    }catch(error){toast('Falha ao salvar na nuvem: '+error.message);return false}
+  }
+  saveDemo();return true;
+}
+async function removeItem(id){if(!confirm('Excluir este registro?'))return;const previous=items.slice();items=items.filter(i=>i.id!==id);if(mode==='cloud'&&tablesDB&&user){try{await tablesDB.deleteRow({databaseId:APPWRITE_DATABASE_ID,tableId:APPWRITE_TABLE_ID,rowId:id})}catch(error){items=previous;render();toast('Não foi possível excluir: '+error.message);return}}else saveDemo();render();toast('Registro excluído.')}
+async function loadCloud(){
+  if(!tablesDB||!user)return;
+  try{
+    let all=[],offset=0,batch;
+    do{batch=await tablesDB.listRows({databaseId:APPWRITE_DATABASE_ID,tableId:APPWRITE_TABLE_ID,queries:[Query.equal('owner_id',user.$id),Query.orderDesc('$createdAt'),Query.limit(100),Query.offset(offset)]});all=all.concat(batch.rows||[]);offset+=100}while((batch.rows||[]).length===100);
+    items=all.map(row=>{let payload={};try{payload=JSON.parse(row.payload||'{}')}catch{}return {...payload,id:row.$id,type:row.item_type,title:row.title||payload.title||''}});
+    render();$('#sync-status').textContent=items.length+' registros carregados da nuvem.';
+    updateLocalCount();
+    return items;
+  }catch(error){toast('Não foi possível carregar os dados: '+error.message);throw error}
+}
+function updateLocalCount(){let local=[];try{local=JSON.parse(localStorage.getItem(demoKey)||'[]')}catch{}$('#local-count').textContent=local.length+' registros';$('#importLocalBtn').disabled=!user||!local.length;}
+async function importLocalData(){
+  let local=[];try{local=JSON.parse(localStorage.getItem(demoKey)||'[]')}catch{}
+  if(!user||!local.length){toast('Não há dados locais para importar.');return}
+  if(!confirm('Importar '+local.length+' registros locais para a conta '+user.email+'? Os dados locais serão preservados.'))return;
+  const cloudItems=items.slice();let imported=0;
+  try{
+    for(const item of local){
+      const data={owner_id:user.$id,item_type:item.type||'note',title:String(item.title||''),payload:JSON.stringify(item)};
+      await tablesDB.createRow({databaseId:APPWRITE_DATABASE_ID,tableId:APPWRITE_TABLE_ID,rowId:item.id||ID.unique(),data,permissions:[Permission.read(Role.user(user.$id)),Permission.update(Role.user(user.$id)),Permission.delete(Role.user(user.$id))]});imported++;
+    }
+    await loadCloud();toast(imported+' registros importados. Os dados locais foram mantidos.');
+  }catch(error){await loadCloud().catch(()=>{});toast('Importação parcial: '+imported+' de '+local.length+'. '+error.message)}
+}
+async function signInOrCreate(){
+  const email=prompt('Informe seu e-mail:');if(!email)return;
+  const password=prompt('Informe sua senha (mínimo de 8 caracteres):');if(!password)return;
+  try{
+    try{await account.createEmailPasswordSession({email:email.trim(),password})}
+    catch(loginError){
+      if(loginError.code!==401&&loginError.code!==404)throw loginError;
+      if(!confirm('Não foi possível entrar. Deseja criar uma conta com este e-mail e senha?')){toast(loginError.message);return}
+      await account.create({userId:ID.unique(),email:email.trim(),password,name:email.trim().split('@')[0]});
+      await account.createEmailPasswordSession({email:email.trim(),password});
+    }
+    user=await account.get();mode='cloud';setConnected();
+    const localBefore=(()=>{try{return JSON.parse(localStorage.getItem(demoKey)||'[]')}catch{return []}})();
+    await loadCloud();
+    if(items.length===0&&localBefore.length){if(confirm('Sua conta ainda não possui registros. Deseja importar os '+localBefore.length+' registros deste navegador?'))await importLocalData()}
+    updateLocalCount();toast('Conectado ao Appwrite.');
+  }catch(error){toast('Falha na autenticação: '+error.message)}
+}
+function setConnected(){mode='cloud';$('#connection-label').textContent='Sincronizado na nuvem';$('#settings-connection').textContent='Conectado';$('#account-status').textContent='Conectado';$('#user-name').textContent=user?.email||'Conta conectada';$('#avatar').textContent=(user?.email||'M').charAt(0).toUpperCase();$('#sync-status').textContent='Conta conectada. Sincronização ativa.';updateLocalCount()}
+async function disconnect(){try{if(account)await account.deleteSession({sessionId:'current'})}catch(error){}user=null;mode='demo';loadDemo();$('#connection-label').textContent='Modo local';$('#settings-connection').textContent='Modo local';$('#account-status').textContent='Desconectado';$('#user-name').textContent='Meu espaço';$('#avatar').textContent='M';$('#sync-status').textContent='Os dados estão armazenados neste navegador.';updateLocalCount();render();toast('Sessão encerrada.')}
+async function recoverPassword(){const email=prompt('Informe o e-mail cadastrado para receber o link de recuperação:');if(!email)return;try{await account.createRecovery({email:email.trim(),url:window.location.origin+window.location.pathname});toast('Se a conta existir, o Appwrite enviará as instruções de recuperação.')}catch(error){toast('Não foi possível solicitar a recuperação: '+error.message)}}
+async function checkRecoveryLink(){const params=new URLSearchParams(location.search),userId=params.get('userId'),secret=params.get('secret');if(!userId||!secret)return;const password=prompt('Digite a nova senha (mínimo de 8 caracteres):');if(!password)return;try{await account.updateRecovery({userId,secret,password,passwordAgain:password});history.replaceState({},document.title,location.pathname);toast('Senha atualizada. Entre novamente.')}catch(error){toast('Link inválido ou expirado: '+error.message)}}
+async function syncNow(){if(!user){toast('Entre na sua conta para sincronizar.');return}await loadCloud();toast('Sincronização concluída.')}
 function getActiveGroceryListId(){let active=items.find(i=>i.type==='grocery'&&i.list_id);return active?.list_id||'lista-'+today()}
 function render(){renderOverview();renderTasks('house');renderTasks('work');renderShopping();renderGrocery();renderCalendar();renderRoutines();renderGoals();renderNotes();renderHistory();renderReports()}
 function openTaskRow(x){return `<div class="task-row ${x.status==='done'?'task-done':''}"><button class="check ${x.status==='done'?'done':''}" data-toggle="${x.id}">${x.status==='done'?'✓':''}</button><div class="task-main"><strong>${esc(x.title)}</strong><small>${areaNames[x.type]||''} · ${x.date?dateBR(x.date):'Sem prazo'} ${x.time?'· '+x.time:''}</small></div><span class="pill ${x.priority||''}">${priorityName(x.priority)}</span><button class="mini-btn" data-edit="${x.id}">✎</button></div>`}
@@ -255,8 +294,8 @@ function toggleGrocery(id){let x=items.find(i=>i.id===id);if(!x)return;x.status=
 document.addEventListener('click',e=>{let p=e.target.closest('[data-page]');if(p)switchPage(p.dataset.page);let go=e.target.closest('[data-go]');if(go)switchPage(go.dataset.go);let add=e.target.closest('[data-add]');if(add)openModal(add.dataset.add);let edit=e.target.closest('[data-edit]');if(edit){let x=items.find(i=>i.id===edit.dataset.edit);if(x)openModal(x.type,x.id)}let del=e.target.closest('[data-delete]');if(del)removeItem(del.dataset.delete);let tog=e.target.closest('[data-toggle]');if(tog)toggleTask(tog.dataset.toggle);let gro=e.target.closest('[data-grocery]');if(gro)toggleGrocery(gro.dataset.grocery);let day=e.target.closest('[data-day]');if(day){selectedDate=day.dataset.day;renderCalendar()}let view=e.target.closest('[data-view]');if(view){views[view.dataset.area]=view.dataset.view;$$(`[data-area="${view.dataset.area}"]`).forEach(b=>b.classList.toggle('active',b===view));renderTasks(view.dataset.area)}let th=e.target.closest('[data-theme-choice]');if(th)setTheme(th.dataset.themeChoice)});
 $('#quickTask').onclick=()=>openModal('house');$('#quickShopping').onclick=()=>openModal('shopping');$('#calendarAdd').onclick=()=>openModal('house');$('#closeModal').onclick=$('#cancelModal').onclick=()=>$('#modalBackdrop').classList.remove('open');$('#themeBtn').onclick=()=>setTheme(document.documentElement.dataset.theme==='dark'?'light':'dark');$('#menuBtn').onclick=()=>$('#sidebar').classList.toggle('open');$('#prevMonth').onclick=()=>{calendarDate.setMonth(calendarDate.getMonth()-1);renderCalendar()};$('#nextMonth').onclick=()=>{calendarDate.setMonth(calendarDate.getMonth()+1);renderCalendar()};$('#new-grocery-list').onclick=()=>{groceryListId='lista-'+uid();toast('Nova lista criada. Adicione os produtos.')};$('#repeat-grocery').onclick=()=>{let old=items.filter(x=>x.type==='grocery').slice(-30);if(!old.length){toast('Não há lista anterior para repetir.');return}let id='lista-'+uid();old.forEach(x=>{let n={...x,id:uid(),list_id:id,status:'pending',paid:0,created_at:new Date().toISOString()};items.unshift(n);persist(n,false)});groceryListId=id;render();toast('Lista anterior copiada.')};
 ['house','work'].forEach(a=>{$('#search-'+a).addEventListener('input',()=>renderTasks(a));$('#filter-'+a).addEventListener('change',()=>renderTasks(a))});['shopping','grocery'].forEach(a=>{$('#search-'+a).addEventListener('input',a==='shopping'?renderShopping:renderGrocery)});$('#filter-shopping').onchange=renderShopping;$('#history-filter').onchange=renderHistory;
-$('#connectSb').onclick=connectSupabase;$('#disconnectSb').onclick=disconnect;$('#authBtn').onclick=()=>{if(!sb){toast('Configure primeiro a conexão Supabase.');return}openAuth()};$('#signOutBtn').onclick=disconnect;$('#copySql').onclick=()=>{navigator.clipboard.writeText($('#sql-code').textContent).then(()=>toast('SQL copiado.')).catch(()=>toast('Selecione e copie o SQL.'))};
-function boot(){initTheme();loadDemo();$('#date-label').textContent=new Date().toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'});$('#sb-url').value=localStorage.getItem('organizador-sb-url')||'';$('#sb-key').value=localStorage.getItem('organizador-sb-key')||'';let saved=localStorage.getItem('organizador-theme-choice');if(saved)setTheme(saved);if($('#sb-url').value&&$('#sb-key').value){sb=window.supabase.createClient($('#sb-url').value,$('#sb-key').value);sb.auth.getSession().then(({data})=>{if(data.session){user=data.session.user;setConnected();loadCloud()}})}render()}
+$('#authBtn').onclick=signInOrCreate;$('#signOutBtn').onclick=disconnect;$('#syncNowBtn').onclick=syncNow;$('#importLocalBtn').onclick=importLocalData;
+async function boot(){initTheme();loadDemo();$('#date-label').textContent=new Date().toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'});let saved=localStorage.getItem('organizador-theme-choice');if(saved)setTheme(saved);updateLocalCount();render();try{initAppwrite();await checkRecoveryLink();try{user=await account.get();mode='cloud';setConnected();await loadCloud()}catch(error){user=null;mode='demo'}}catch(error){console.error(error);toast(error.message)}}
 boot();
 </script>
 </body></html>
