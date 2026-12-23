@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<script src="https://sdk.appwrite.io/web/30.1.0/sdk.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/appwrite@30.1.0"></script>
 <style>
 :root{--bg:#f4f6fa;--surface:#fff;--surface2:#f8fafc;--text:#172033;--muted:#738096;--line:#e6eaf0;--primary:#5268d8;--primary-soft:#eef0ff;--green:#239b75;--green-soft:#e8f7f1;--blue:#3979d8;--blue-soft:#eaf2ff;--orange:#c98232;--orange-soft:#fff4e7;--purple:#8862c6;--purple-soft:#f3edff;--red:#d65b65;--red-soft:#fff0f1;--shadow:0 8px 28px rgba(28,39,65,.06);--radius:16px}
 [data-theme=dark]{--bg:#101522;--surface:#171f2e;--surface2:#1d2738;--text:#edf2fa;--muted:#9aa8bc;--line:#2b374a;--primary:#8795ff;--primary-soft:#292f50;--green:#62c8a2;--green-soft:#203b37;--blue:#79aaff;--blue-soft:#20344f;--orange:#e5ad68;--orange-soft:#443526;--purple:#b69ae9;--purple-soft:#342a4b;--red:#f08a92;--red-soft:#462a32;--shadow:0 8px 28px rgba(0,0,0,.18)}
@@ -190,7 +190,7 @@ const areaNames={house:'Casa',work:'Trabalho',shopping:'Compras',grocery:'Superm
 let items=[],currentPage='overview',editId=null,formType='house',calendarDate=new Date(),selectedDate=today(),views={house:'list',work:'list'},appClient=null,account=null,tablesDB=null,user=null,mode='demo',groceryListId='active';
 const APPWRITE_ENDPOINT='https://nyc.cloud.appwrite.io/v1',APPWRITE_PROJECT_ID='6b2af1c40003089d975c',APPWRITE_DATABASE_ID='organizador_db',APPWRITE_TABLE_ID='organizer_items';
 const {Client,Account,TablesDB,ID,Query,Permission,Role}=window.Appwrite||{};
-function initAppwrite(){if(!Client||!Account||!TablesDB)throw new Error('SDK do Appwrite não carregou. Verifique sua conexão com a internet.');appClient=new Client().setEndpoint(APPWRITE_ENDPOINT).setProject(APPWRITE_PROJECT_ID);account=new Account(appClient);tablesDB=new TablesDB(appClient)}
+function initAppwrite(){if(!window.Appwrite)throw new Error('O navegador não conseguiu carregar o SDK do Appwrite pelo CDN. Verifique a conexão e tente recarregar.');if(!Client||!Account||!TablesDB)throw new Error('O SDK foi carregado, mas não disponibilizou Client, Account ou TablesDB.');appClient=new Client().setEndpoint(APPWRITE_ENDPOINT).setProject(APPWRITE_PROJECT_ID);account=new Account(appClient);tablesDB=new TablesDB(appClient)}
 const demoKey='organizador-demo-items-v1';
 function loadDemo(){try{items=JSON.parse(localStorage.getItem(demoKey)||'[]')}catch{items=[]}}
 function saveDemo(){localStorage.setItem(demoKey,JSON.stringify(items))}
