@@ -377,7 +377,7 @@ h1,h2,h3,h4,.brand strong,.stat .value,.modal-head h2,.setup h2{
   display:grid !important;
   grid-template-columns:repeat(2,minmax(0,1fr)) !important;
   grid-auto-rows:auto !important;
-  align-items:start !important;
+  align-items:stretch !important;
   gap:20px !important;
   width:100% !important;
   margin:0 !important;
@@ -385,7 +385,7 @@ h1,h2,h3,h4,.brand strong,.stat .value,.modal-head h2,.setup h2{
 #page-overview .overview-dashboard-grid>.card{
   display:flex !important;
   flex-direction:column !important;
-  align-self:start !important;
+  align-self:stretch !important;
   justify-self:stretch !important;
   width:100% !important;
   min-width:0 !important;
@@ -451,13 +451,13 @@ h1,h2,h3,h4,.brand strong,.stat .value,.modal-head h2,.setup h2{
 #page-overview .overview-dashboard-grid #upcoming-list::-webkit-scrollbar-thumb{
   background:#aeb8c7;border-radius:12px;
 }
-#page-overview .overview-dashboard-grid .task-row{padding:13px 2px !important}
+#page-overview .overview-dashboard-grid .task-row{padding:14px 2px !important}
 #page-overview .overview-dashboard-grid .grocery-item{
-  min-height:54px !important;
-  padding:11px 2px !important;
+  min-height:58px !important;
+  padding:12px 2px !important;
 }
 #page-overview .overview-dashboard-grid .empty{
-  min-height:90px !important;
+  min-height:112px !important;
   display:flex !important;
   flex-direction:column !important;
   justify-content:center !important;
@@ -479,7 +479,8 @@ h1,h2,h3,h4,.brand strong,.stat .value,.modal-head h2,.setup h2{
     grid-template-columns:minmax(0,1fr) !important;
     gap:14px !important;
   }
-  #page-overview .overview-dashboard-grid>.card{padding:18px !important}
+  #page-overview .overview-dashboard-grid>.card{padding:19px !important}
+  #page-overview .overview-dashboard-grid .empty{min-height:105px !important}
   #page-overview .overview-dashboard-grid #today-list,
   #page-overview .overview-dashboard-grid #overview-grocery,
   #page-overview .overview-dashboard-grid #priority-list,
