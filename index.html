@@ -740,6 +740,253 @@ h1,h2,h3,h4,.brand strong,.stat .value,.modal-head h2,.setup h2{
   #page-overview .overview-dashboard-grid .card-head h3{font-size:15px !important}
 }
 
+
+
+/* Redesign da Visão Geral — linguagem visual inspirada nos princípios Apple HIG */
+#page-overview{
+  --overview-gap:18px;
+  --overview-radius:20px;
+}
+#page-overview .category-grid{
+  display:grid !important;
+  grid-template-columns:repeat(3,minmax(0,1fr)) !important;
+  gap:var(--overview-gap) !important;
+  margin:0 0 20px !important;
+  width:100% !important;
+}
+#page-overview .category-grid>.category-tile{
+  height:88px !important;
+  min-height:88px !important;
+  padding:18px 20px !important;
+  display:flex !important;
+  align-items:center !important;
+  gap:14px !important;
+  border-radius:18px !important;
+  box-shadow:0 2px 12px rgba(20,30,55,.035) !important;
+  transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease;
+}
+#page-overview .category-grid>.category-tile:hover{
+  transform:translateY(-2px);
+  box-shadow:0 8px 22px rgba(20,30,55,.07) !important;
+}
+#page-overview .category-tile .stat-icon{
+  width:44px !important;height:44px !important;flex:0 0 44px !important;
+  border-radius:14px !important;font-size:18px !important;
+}
+#page-overview .category-tile strong{font-size:15px !important;font-weight:700 !important}
+#page-overview .category-tile small{font-size:13px !important;margin-top:3px;display:block}
+
+/* Grade principal: quatro cards equivalentes, retangulares e visualmente equilibrados */
+#page-overview .overview-dashboard-grid{
+  display:grid !important;
+  grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+  grid-auto-rows:320px !important;
+  gap:var(--overview-gap) !important;
+  width:100% !important;
+  align-items:stretch !important;
+  margin:0 !important;
+}
+#page-overview .overview-dashboard-grid>.card{
+  width:100% !important;
+  height:320px !important;
+  min-height:320px !important;
+  max-height:320px !important;
+  min-width:0 !important;
+  aspect-ratio:auto !important;
+  display:flex !important;
+  flex-direction:column !important;
+  overflow:hidden !important;
+  padding:22px 23px !important;
+  border-radius:var(--overview-radius) !important;
+  border:1px solid var(--line) !important;
+  box-shadow:0 3px 16px rgba(20,30,55,.045) !important;
+  background:var(--surface) !important;
+  transition:box-shadow .18s ease,border-color .18s ease,transform .18s ease;
+}
+#page-overview .overview-dashboard-grid>.card:hover{
+  box-shadow:0 8px 24px rgba(20,30,55,.075) !important;
+  border-color:color-mix(in srgb,var(--primary) 20%,var(--line)) !important;
+}
+#page-overview .overview-dashboard-grid .card-head{
+  display:flex !important;
+  align-items:center !important;
+  justify-content:space-between !important;
+  gap:12px !important;
+  flex:0 0 auto !important;
+  min-height:30px;
+  margin-bottom:13px !important;
+}
+#page-overview .overview-dashboard-grid .card-head h3{
+  font-size:17px !important;
+  font-weight:700 !important;
+  letter-spacing:-.025em;
+}
+#page-overview .overview-dashboard-grid .text-btn{
+  font-size:13px !important;
+  white-space:nowrap;
+}
+#page-overview .overview-dashboard-grid .progress-meta{
+  margin:7px 0 9px !important;
+  font-size:13px !important;
+  flex:0 0 auto !important;
+}
+#page-overview .overview-dashboard-grid .progressline{
+  height:7px !important;
+  flex:0 0 7px !important;
+  margin-bottom:7px;
+}
+#page-overview .overview-dashboard-grid #today-list,
+#page-overview .overview-dashboard-grid #overview-grocery,
+#page-overview .overview-dashboard-grid #priority-list,
+#page-overview .overview-dashboard-grid #upcoming-list{
+  flex:1 1 auto !important;
+  min-height:0 !important;
+  overflow-y:auto !important;
+  overflow-x:hidden !important;
+  overscroll-behavior:contain;
+  scrollbar-width:thin;
+  scrollbar-color:#b9c2d0 transparent;
+  padding-right:5px;
+}
+#page-overview .overview-dashboard-grid #today-list::-webkit-scrollbar,
+#page-overview .overview-dashboard-grid #overview-grocery::-webkit-scrollbar,
+#page-overview .overview-dashboard-grid #priority-list::-webkit-scrollbar,
+#page-overview .overview-dashboard-grid #upcoming-list::-webkit-scrollbar{width:6px}
+#page-overview .overview-dashboard-grid #today-list::-webkit-scrollbar-thumb,
+#page-overview .overview-dashboard-grid #overview-grocery::-webkit-scrollbar-thumb,
+#page-overview .overview-dashboard-grid #priority-list::-webkit-scrollbar-thumb,
+#page-overview .overview-dashboard-grid #upcoming-list::-webkit-scrollbar-thumb{
+  background:#b9c2d0;border-radius:20px;
+}
+#page-overview .overview-dashboard-grid .task-row{
+  padding:12px 1px !important;
+  gap:11px !important;
+}
+#page-overview .overview-dashboard-grid .grocery-item{
+  padding:11px 1px !important;
+  min-height:54px;
+}
+#page-overview .overview-dashboard-grid .empty{
+  flex:1;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  padding:20px !important;
+  font-size:14px !important;
+}
+#page-overview .overview-dashboard-grid .empty b{font-size:16px !important}
+
+/* Tema escuro: superfícies discretas, sem sombras excessivas */
+[data-theme=dark] #page-overview .overview-dashboard-grid>.card{
+  box-shadow:0 3px 18px rgba(0,0,0,.12) !important;
+}
+[data-theme=dark] #page-overview .category-grid>.category-tile{
+  box-shadow:0 2px 12px rgba(0,0,0,.10) !important;
+}
+
+/* Tablet */
+@media(max-width:1050px){
+  #page-overview .overview-dashboard-grid{
+    grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+    grid-auto-rows:300px !important;
+    gap:15px !important;
+  }
+  #page-overview .overview-dashboard-grid>.card{
+    height:300px !important;min-height:300px !important;max-height:300px !important;
+    padding:19px !important;
+  }
+  #page-overview .category-grid{gap:15px !important}
+}
+/* Celulares: categorias compactas e cards em coluna, sem largura excedente */
+@media(max-width:680px){
+  #page-overview .category-grid{
+    grid-template-columns:repeat(3,minmax(0,1fr)) !important;
+    gap:8px !important;
+    margin-bottom:14px !important;
+  }
+  #page-overview .category-grid>.category-tile{
+    height:76px !important;min-height:76px !important;
+    padding:10px 8px !important;gap:7px !important;
+    flex-direction:column !important;justify-content:center !important;
+    align-items:flex-start !important;border-radius:15px !important;
+  }
+  #page-overview .category-tile .stat-icon{
+    width:28px !important;height:28px !important;flex-basis:28px !important;
+    border-radius:9px !important;font-size:14px !important;
+  }
+  #page-overview .category-tile strong{font-size:12px !important;line-height:1.2}
+  #page-overview .category-tile small{font-size:10px !important;line-height:1.2}
+  #page-overview .overview-dashboard-grid{
+    grid-template-columns:minmax(0,1fr) !important;
+    grid-auto-rows:270px !important;
+    gap:13px !important;
+  }
+  #page-overview .overview-dashboard-grid>.card{
+    height:270px !important;min-height:270px !important;max-height:270px !important;
+    padding:17px !important;border-radius:17px !important;
+  }
+  #page-overview .overview-dashboard-grid .card-head h3{font-size:16px !important}
+  #page-overview .overview-dashboard-grid .card-head{margin-bottom:10px !important}
+  #page-overview .overview-dashboard-grid .text-btn{font-size:12px !important}
+  #page-overview .overview-dashboard-grid .task-main strong,
+  #page-overview .overview-dashboard-grid .grocery-item .name strong{font-size:14px !important}
+  #page-overview .overview-dashboard-grid .task-main small,
+  #page-overview .overview-dashboard-grid .grocery-item .name small{font-size:12px !important}
+}
+@media(max-width:360px){
+  #page-overview .category-grid>.category-tile{padding:8px 6px !important}
+  #page-overview .category-tile strong{font-size:11px !important}
+  #page-overview .category-tile small{font-size:9px !important}
+  #page-overview .overview-dashboard-grid>.card{
+    height:255px !important;min-height:255px !important;max-height:255px !important;
+  }
+}
+
+
+
+/* Aumento da área útil dos quatro cards da Visão Geral */
+#page-overview .overview-dashboard-grid{
+  grid-auto-rows:400px !important;
+  gap:20px !important;
+}
+#page-overview .overview-dashboard-grid>.card{
+  height:400px !important;
+  min-height:400px !important;
+  max-height:400px !important;
+  padding:26px 27px !important;
+}
+#page-overview .overview-dashboard-grid .card-head h3{
+  font-size:18px !important;
+}
+#page-overview .overview-dashboard-grid .task-row{
+  padding:15px 2px !important;
+}
+#page-overview .overview-dashboard-grid .grocery-item{
+  min-height:60px !important;
+  padding:13px 2px !important;
+}
+@media(max-width:1050px){
+  #page-overview .overview-dashboard-grid{grid-auto-rows:360px !important}
+  #page-overview .overview-dashboard-grid>.card{
+    height:360px !important;min-height:360px !important;max-height:360px !important;
+    padding:22px !important;
+  }
+}
+@media(max-width:680px){
+  #page-overview .overview-dashboard-grid{grid-auto-rows:320px !important}
+  #page-overview .overview-dashboard-grid>.card{
+    height:320px !important;min-height:320px !important;max-height:320px !important;
+    padding:19px !important;
+  }
+}
+@media(max-width:360px){
+  #page-overview .overview-dashboard-grid{grid-auto-rows:300px !important}
+  #page-overview .overview-dashboard-grid>.card{
+    height:300px !important;min-height:300px !important;max-height:300px !important;
+  }
+}
+
 </style>
 </head>
 <body>
