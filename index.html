@@ -395,6 +395,42 @@ h1,h2,h3,h4,.brand strong,.stat .value,.modal-head h2,.setup h2{
   }
 }
 
+
+
+/* Dashboard: mesma dimensão para os dois cards da segunda linha */
+#page-overview > .overview-grid:last-child{
+  display:grid !important;
+  grid-template-columns:minmax(0,1.45fr) minmax(0,1fr) !important;
+  align-items:stretch !important;
+  gap:18px !important;
+}
+#page-overview > .overview-grid:last-child > .card{
+  width:100% !important;
+  min-width:0 !important;
+  height:220px !important;
+  min-height:220px !important;
+  box-sizing:border-box !important;
+  display:flex !important;
+  flex-direction:column !important;
+}
+#page-overview > .overview-grid:last-child > .card > .card-head{
+  flex:0 0 auto;
+}
+#page-overview > .overview-grid:last-child > .card > .task-list{
+  flex:1 1 auto;
+  min-height:0;
+  overflow-y:auto;
+}
+@media(max-width:1100px){
+  #page-overview > .overview-grid:last-child{
+    grid-template-columns:minmax(0,1fr) !important;
+  }
+  #page-overview > .overview-grid:last-child > .card{
+    height:200px !important;
+    min-height:200px !important;
+  }
+}
+
 </style>
 </head>
 <body>
