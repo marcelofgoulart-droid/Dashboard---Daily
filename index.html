@@ -356,532 +356,145 @@ h1,h2,h3,h4,.brand strong,.stat .value,.modal-head h2,.setup h2{
 
 
 
-/* Correção final: alinhar a faixa de categorias à largura dos cards inferiores */
-.category-grid,
-.overview-category-grid,
-.overview .category-grid,
-.overview .overview-category-grid{
-  width:100% !important;
-  max-width:none !important;
-  margin-left:0 !important;
-  margin-right:0 !important;
-  grid-template-columns:repeat(3,minmax(0,1fr)) !important;
-  justify-content:stretch !important;
-  box-sizing:border-box !important;
-}
-.category-grid>.card,
-.category-grid>.category-tile,
-.overview-category-grid>.card,
-.overview-category-grid>.category-tile{
-  width:100% !important;
-  max-width:none !important;
-  min-width:0 !important;
-  box-sizing:border-box !important;
-}
-@media(max-width:1100px){
-  .category-grid,
-  .overview-category-grid,
-  .overview .category-grid,
-  .overview .overview-category-grid{
-    grid-template-columns:repeat(3,minmax(0,1fr)) !important;
-  }
-}
-@media(max-width:720px){
-  .category-grid,
-  .overview-category-grid,
-  .overview .category-grid,
-  .overview .overview-category-grid{
-    grid-template-columns:minmax(0,1fr) !important;
-  }
-}
 
-
-
-/* Dashboard: mesma dimensão para os dois cards da segunda linha */
-#page-overview > .overview-grid:last-child{
-  display:grid !important;
-  grid-template-columns:minmax(0,1.45fr) minmax(0,1fr) !important;
-  align-items:stretch !important;
-  gap:18px !important;
-}
-#page-overview > .overview-grid:last-child > .card{
-  width:100% !important;
-  min-width:0 !important;
-  height:220px !important;
-  min-height:220px !important;
-  box-sizing:border-box !important;
-  display:flex !important;
-  flex-direction:column !important;
-}
-#page-overview > .overview-grid:last-child > .card > .card-head{
-  flex:0 0 auto;
-}
-#page-overview > .overview-grid:last-child > .card > .task-list{
-  flex:1 1 auto;
-  min-height:0;
-  overflow-y:auto;
-}
-@media(max-width:1100px){
-  #page-overview > .overview-grid:last-child{
-    grid-template-columns:minmax(0,1fr) !important;
-  }
-  #page-overview > .overview-grid:last-child > .card{
-    height:200px !important;
-    min-height:200px !important;
-  }
-}
-
-
-
-/* Dashboard: programação e supermercado com larguras idênticas */
-#page-overview .overview-main-grid,
-#page-overview .overview-grid.overview-main-grid{
-  display:grid !important;
-  grid-template-columns:repeat(2,minmax(0,1fr)) !important;
-  width:100% !important;
-  align-items:stretch !important;
-  gap:18px !important;
-}
-#page-overview .overview-main-grid > .overview-schedule-card,
-#page-overview .overview-main-grid > .overview-grocery-card{
-  width:100% !important;
-  min-width:0 !important;
-  max-width:none !important;
-  box-sizing:border-box !important;
-}
-@media(max-width:1100px){
-  #page-overview .overview-main-grid,
-  #page-overview .overview-grid.overview-main-grid{
-    grid-template-columns:minmax(0,1fr) !important;
-  }
-}
-
-
-
-/* Correção estrutural: classes aplicadas aos cards reais do dashboard */
-#page-overview .overview-main-grid{
-  display:grid !important;
-  grid-template-columns:minmax(0,1fr) minmax(0,1fr) !important;
-  gap:18px !important;
-  width:100% !important;
-  align-items:stretch !important;
-}
-#page-overview .overview-main-grid > .overview-schedule-card,
-#page-overview .overview-main-grid > .overview-grocery-card{
-  grid-column:auto !important;
-  width:100% !important;
-  min-width:0 !important;
-  max-width:none !important;
-  box-sizing:border-box !important;
-}
-@media(max-width:1100px){
-  #page-overview .overview-main-grid{
-    grid-template-columns:minmax(0,1fr) !important;
-  }
-}
-
-
-
-/* Alinhamento da segunda fileira: Prioridades e Próximos dias */
-#page-overview .overview-secondary-grid{
-  display:grid !important;
-  grid-template-columns:repeat(2,minmax(0,1fr)) !important;
-  gap:18px !important;
-  width:100% !important;
-  align-items:stretch !important;
-}
-#page-overview .overview-secondary-grid > .overview-priorities-card,
-#page-overview .overview-secondary-grid > .overview-upcoming-card{
-  width:100% !important;
-  min-width:0 !important;
-  max-width:none !important;
-  height:220px !important;
-  min-height:220px !important;
-  box-sizing:border-box !important;
-}
-@media(max-width:1100px){
-  #page-overview .overview-secondary-grid{
-    grid-template-columns:minmax(0,1fr) !important;
-  }
-  #page-overview .overview-secondary-grid > .overview-priorities-card,
-  #page-overview .overview-secondary-grid > .overview-upcoming-card{
-    height:200px !important;
-    min-height:200px !important;
-  }
-}
-
-
-
-/* Visão geral: cards com alturas estáveis e conteúdo rolável */
-#page-overview{min-width:0;width:100%;box-sizing:border-box}
-#page-overview .overview-category-grid,
+/* VISÃO GERAL — cards com altura natural e limite de rolagem */
 #page-overview .category-grid{
   display:grid !important;
   grid-template-columns:repeat(3,minmax(0,1fr)) !important;
-  gap:16px !important;
+  gap:18px !important;
   width:100% !important;
+  margin:0 0 20px !important;
 }
-#page-overview .overview-category-grid>.category-tile,
 #page-overview .category-grid>.category-tile{
+  width:100% !important;
+  min-width:0 !important;
   height:88px !important;
   min-height:88px !important;
   box-sizing:border-box !important;
 }
-#page-overview .overview-main-grid,
-#page-overview .overview-secondary-grid{
+
+#page-overview .overview-dashboard-grid{
   display:grid !important;
   grid-template-columns:repeat(2,minmax(0,1fr)) !important;
-  gap:18px !important;
+  grid-auto-rows:auto !important;
+  align-items:start !important;
+  gap:20px !important;
   width:100% !important;
-  align-items:stretch !important;
+  margin:0 !important;
 }
-#page-overview .overview-main-grid>.overview-schedule-card,
-#page-overview .overview-main-grid>.overview-grocery-card{
-  height:350px !important;
-  min-height:350px !important;
-  max-height:350px !important;
+#page-overview .overview-dashboard-grid>.card{
   display:flex !important;
   flex-direction:column !important;
+  align-self:start !important;
+  justify-self:stretch !important;
+  width:100% !important;
   min-width:0 !important;
-  overflow:hidden !important;
-  box-sizing:border-box !important;
-}
-#page-overview .overview-secondary-grid>.overview-priorities-card,
-#page-overview .overview-secondary-grid>.overview-upcoming-card{
-  height:220px !important;
-  min-height:220px !important;
-  max-height:220px !important;
-  display:flex !important;
-  flex-direction:column !important;
-  min-width:0 !important;
-  overflow:hidden !important;
-  box-sizing:border-box !important;
-}
-#page-overview .overview-main-grid .card-head,
-#page-overview .overview-secondary-grid .card-head{
-  flex:0 0 auto !important;
-}
-#page-overview #today-list,
-#page-overview #overview-grocery,
-#page-overview #priority-list,
-#page-overview #upcoming-list{
-  flex:1 1 auto !important;
+  height:auto !important;
   min-height:0 !important;
-  overflow-y:auto !important;
-  overflow-x:hidden !important;
-  overscroll-behavior:contain;
-  scrollbar-width:thin;
-  scrollbar-color:#b8c0ce transparent;
-  padding-right:5px;
-}
-#page-overview #today-list::-webkit-scrollbar,
-#page-overview #overview-grocery::-webkit-scrollbar,
-#page-overview #priority-list::-webkit-scrollbar,
-#page-overview #upcoming-list::-webkit-scrollbar{width:7px}
-#page-overview #today-list::-webkit-scrollbar-thumb,
-#page-overview #overview-grocery::-webkit-scrollbar-thumb,
-#page-overview #priority-list::-webkit-scrollbar-thumb,
-#page-overview #upcoming-list::-webkit-scrollbar-thumb{
-  background:#b8c0ce;border-radius:10px
-}
-#page-overview .overview-secondary-grid .empty{margin:auto 0}
-
-/* Evita que conteúdos longos alarguem os cards */
-#page-overview .card,
-#page-overview .card-head,
-#page-overview .task-row,
-#page-overview .grocery-item{min-width:0}
-#page-overview .card-head{gap:10px;flex-wrap:wrap}
-#page-overview .card-head>div{min-width:0;display:flex;flex-wrap:wrap}
-
-/* Adaptação para tablets e celulares */
-@media(max-width:900px){
-  #page-overview .overview-main-grid,
-  #page-overview .overview-secondary-grid{
-    grid-template-columns:minmax(0,1fr) !important;
-    gap:14px !important;
-  }
-  #page-overview .overview-main-grid>.overview-schedule-card,
-  #page-overview .overview-main-grid>.overview-grocery-card{
-    height:290px !important;
-    min-height:290px !important;
-    max-height:290px !important;
-  }
-  #page-overview .overview-secondary-grid>.overview-priorities-card,
-  #page-overview .overview-secondary-grid>.overview-upcoming-card{
-    height:210px !important;
-    min-height:210px !important;
-    max-height:210px !important;
-  }
-}
-@media(max-width:600px){
-  .main{min-width:0;width:100%;padding:16px 12px 84px !important}
-  #page-overview{padding:0 !important}
-  #page-overview .page-header,
-  #page-overview .topbar{gap:10px;flex-wrap:wrap}
-  #page-overview .page-title{font-size:24px !important;line-height:1.2}
-  #page-overview .overview-category-grid,
-  #page-overview .category-grid{
-    grid-template-columns:repeat(2,minmax(0,1fr)) !important;
-    gap:9px !important;
-  }
-  #page-overview .overview-category-grid>.category-tile,
-  #page-overview .category-grid>.category-tile{
-    height:76px !important;
-    min-height:76px !important;
-    padding:12px !important;
-    gap:9px !important;
-  }
-  #page-overview .category-tile .stat-icon{width:38px;height:38px;flex:0 0 38px}
-  #page-overview .category-tile strong{font-size:14px !important}
-  #page-overview .category-tile small{font-size:12px !important}
-  #page-overview .overview-main-grid>.overview-schedule-card,
-  #page-overview .overview-main-grid>.overview-grocery-card{
-    height:270px !important;
-    min-height:270px !important;
-    max-height:270px !important;
-    padding:15px !important;
-  }
-  #page-overview .overview-secondary-grid>.overview-priorities-card,
-  #page-overview .overview-secondary-grid>.overview-upcoming-card{
-    height:190px !important;
-    min-height:190px !important;
-    max-height:190px !important;
-    padding:15px !important;
-  }
-  #page-overview .card-head h3{font-size:15px !important}
-  #page-overview .card-head .text-btn{font-size:12px !important;padding:4px 0}
-  #page-overview .progress-meta{font-size:12px !important}
-  #page-overview .task-main strong,
-  #page-overview .grocery-item .name strong{font-size:14px !important}
-  #page-overview .task-main small,
-  #page-overview .grocery-item .name small{font-size:12px !important}
-  #page-overview .task-row{padding:10px 0;gap:8px}
-  #page-overview .grocery-item{padding:8px 0;min-height:48px}
-  #page-overview .card-head>div{gap:7px !important}
-}
-@media(max-width:380px){
-  .main{padding-left:9px !important;padding-right:9px !important}
-  #page-overview .overview-category-grid,
-  #page-overview .category-grid{grid-template-columns:minmax(0,1fr) !important}
-  #page-overview .overview-category-grid>.category-tile,
-  #page-overview .category-grid>.category-tile{height:65px !important;min-height:65px !important}
-  #page-overview .overview-main-grid>.overview-schedule-card,
-  #page-overview .overview-main-grid>.overview-grocery-card{height:250px !important;min-height:250px !important;max-height:250px !important}
-  #page-overview .card-head h3{font-size:14px !important}
+  max-height:none !important;
+  overflow:visible !important;
+  box-sizing:border-box !important;
+  padding:24px !important;
+  border-radius:20px !important;
 }
 
-
-
-
-/* VISÃO GERAL — layout único e consolidado dos quatro cards */
-#page-overview .overview-dashboard-grid{
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  grid-auto-rows:auto;
-  align-items:stretch;
-  gap:20px;
-  width:100%;
-  margin:0;
-}
-
-#page-overview .overview-dashboard-grid > .card{
-  display:flex;
-  flex-direction:column;
-  min-width:0;
-  min-height:190px;
-  height:auto;
-  max-height:430px;
-  align-self:stretch;
-  box-sizing:border-box;
-  overflow:hidden;
-  padding:24px;
-  border-radius:20px;
-}
-
-#page-overview .overview-dashboard-grid .card-head{
-  display:flex;
-  flex:0 0 auto;
-  align-items:center;
-  justify-content:space-between;
-  flex-wrap:wrap;
-  gap:10px;
-  margin-bottom:14px;
-}
-
-#page-overview .overview-dashboard-grid .card-head h3{
-  font-size:18px;
-  line-height:1.35;
-  font-weight:700;
-}
-
-#page-overview .overview-dashboard-grid .text-btn{
-  white-space:nowrap;
-  font-size:13px;
-}
-
+/* Cabeçalho e progresso não encolhem; o corpo define a altura do card. */
+#page-overview .overview-dashboard-grid .card-head,
 #page-overview .overview-dashboard-grid .progress-meta,
 #page-overview .overview-dashboard-grid .progressline{
-  flex:0 0 auto;
+  flex:0 0 auto !important;
 }
-
+#page-overview .overview-dashboard-grid .card-head{
+  display:flex !important;
+  align-items:center !important;
+  justify-content:space-between !important;
+  flex-wrap:wrap !important;
+  gap:10px !important;
+  margin-bottom:14px !important;
+}
+#page-overview .overview-dashboard-grid .card-head h3{
+  font-size:18px !important;
+  line-height:1.35 !important;
+}
 #page-overview .overview-dashboard-grid .progress-meta{
-  margin:6px 0 9px;
-  font-size:13px;
+  margin:6px 0 9px !important;
 }
-
 #page-overview .overview-dashboard-grid .progressline{
-  height:7px;
-  margin-bottom:8px;
+  height:7px !important;
+  margin-bottom:8px !important;
 }
 
-/* A altura acompanha o conteúdo até o limite; depois, rola apenas a lista. */
+/* Listas crescem com os itens até 260px; depois, rolagem interna. */
 #page-overview .overview-dashboard-grid #today-list,
 #page-overview .overview-dashboard-grid #overview-grocery,
 #page-overview .overview-dashboard-grid #priority-list,
 #page-overview .overview-dashboard-grid #upcoming-list{
-  flex:0 1 auto;
-  min-height:0;
-  max-height:260px;
-  overflow-y:auto;
-  overflow-x:hidden;
+  display:block !important;
+  flex:0 0 auto !important;
+  width:100% !important;
+  min-height:0 !important;
+  max-height:260px !important;
+  overflow-y:auto !important;
+  overflow-x:hidden !important;
   overscroll-behavior:contain;
   scrollbar-width:thin;
-  scrollbar-color:#b9c2d0 transparent;
-  padding-right:5px;
+  scrollbar-color:#aeb8c7 transparent;
+  padding-right:6px !important;
 }
-
 #page-overview .overview-dashboard-grid #today-list::-webkit-scrollbar,
 #page-overview .overview-dashboard-grid #overview-grocery::-webkit-scrollbar,
 #page-overview .overview-dashboard-grid #priority-list::-webkit-scrollbar,
-#page-overview .overview-dashboard-grid #upcoming-list::-webkit-scrollbar{
-  width:6px;
-}
-
+#page-overview .overview-dashboard-grid #upcoming-list::-webkit-scrollbar{width:7px}
 #page-overview .overview-dashboard-grid #today-list::-webkit-scrollbar-thumb,
 #page-overview .overview-dashboard-grid #overview-grocery::-webkit-scrollbar-thumb,
 #page-overview .overview-dashboard-grid #priority-list::-webkit-scrollbar-thumb,
 #page-overview .overview-dashboard-grid #upcoming-list::-webkit-scrollbar-thumb{
-  background:#b9c2d0;
-  border-radius:20px;
+  background:#aeb8c7;border-radius:12px;
 }
-
-#page-overview .overview-dashboard-grid .task-row{
-  padding:13px 2px;
-  gap:11px;
-}
-
+#page-overview .overview-dashboard-grid .task-row{padding:13px 2px !important}
 #page-overview .overview-dashboard-grid .grocery-item{
-  min-height:54px;
-  padding:11px 2px;
+  min-height:54px !important;
+  padding:11px 2px !important;
 }
-
 #page-overview .overview-dashboard-grid .empty{
-  display:flex;
-  flex:0 0 auto;
-  align-items:center;
-  justify-content:center;
-  min-height:115px;
-  padding:18px;
-  text-align:center;
+  min-height:90px !important;
+  display:flex !important;
+  flex-direction:column !important;
+  justify-content:center !important;
+  align-items:center !important;
+  text-align:center !important;
+  padding:18px !important;
 }
 
-/* Categorias superiores: três blocos de mesma largura e altura. */
-#page-overview .category-grid{
-  display:grid;
-  grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:18px;
-  width:100%;
-  margin:0 0 20px;
-}
-
-#page-overview .category-grid > .category-tile{
-  display:flex;
-  align-items:center;
-  gap:14px;
-  width:100%;
-  min-width:0;
-  height:88px;
-  min-height:88px;
-  box-sizing:border-box;
-  padding:18px 20px;
-  border-radius:18px;
-}
-
-/* Tablet: mantém duas colunas e reduz a densidade visual. */
 @media(max-width:1050px){
-  #page-overview .overview-dashboard-grid{gap:16px}
-  #page-overview .overview-dashboard-grid > .card{
-    padding:20px;
-    max-height:400px;
-  }
+  #page-overview .overview-dashboard-grid{gap:16px !important}
+  #page-overview .overview-dashboard-grid>.card{padding:20px !important}
   #page-overview .overview-dashboard-grid #today-list,
   #page-overview .overview-dashboard-grid #overview-grocery,
   #page-overview .overview-dashboard-grid #priority-list,
-  #page-overview .overview-dashboard-grid #upcoming-list{
-    max-height:235px;
-  }
+  #page-overview .overview-dashboard-grid #upcoming-list{max-height:230px !important}
 }
-
-/* Celular: uma coluna, altura natural e limite menor para listas longas. */
 @media(max-width:680px){
   #page-overview .overview-dashboard-grid{
-    grid-template-columns:minmax(0,1fr);
-    gap:14px;
+    grid-template-columns:minmax(0,1fr) !important;
+    gap:14px !important;
   }
-  #page-overview .overview-dashboard-grid > .card{
-    min-height:170px;
-    max-height:370px;
-    padding:18px;
-    border-radius:17px;
-  }
-  #page-overview .overview-dashboard-grid .card-head h3{font-size:16px}
-  #page-overview .overview-dashboard-grid .text-btn{font-size:12px}
+  #page-overview .overview-dashboard-grid>.card{padding:18px !important}
   #page-overview .overview-dashboard-grid #today-list,
   #page-overview .overview-dashboard-grid #overview-grocery,
   #page-overview .overview-dashboard-grid #priority-list,
-  #page-overview .overview-dashboard-grid #upcoming-list{
-    max-height:225px;
+  #page-overview .overview-dashboard-grid #upcoming-list{max-height:210px !important}
+  #page-overview .category-grid{gap:8px !important}
+  #page-overview .category-grid>.category-tile{
+    height:76px !important;min-height:76px !important;padding:10px 8px !important;
   }
-  #page-overview .category-grid{
-    grid-template-columns:repeat(3,minmax(0,1fr));
-    gap:8px;
-    margin-bottom:14px;
-  }
-  #page-overview .category-grid > .category-tile{
-    height:76px;
-    min-height:76px;
-    padding:10px 8px;
-    gap:7px;
-    flex-direction:column;
-    align-items:flex-start;
-    justify-content:center;
-  }
-  #page-overview .category-tile .stat-icon{
-    width:28px;
-    height:28px;
-    flex:0 0 28px;
-    border-radius:9px;
-    font-size:14px;
-  }
-  #page-overview .category-tile strong{font-size:12px}
-  #page-overview .category-tile small{font-size:10px}
 }
-
 @media(max-width:360px){
-  #page-overview .overview-dashboard-grid > .card{
-    min-height:155px;
-    max-height:340px;
-    padding:15px;
-  }
+  #page-overview .overview-dashboard-grid>.card{padding:15px !important}
   #page-overview .overview-dashboard-grid #today-list,
   #page-overview .overview-dashboard-grid #overview-grocery,
   #page-overview .overview-dashboard-grid #priority-list,
-  #page-overview .overview-dashboard-grid #upcoming-list{
-    max-height:205px;
-  }
-  #page-overview .category-tile strong{font-size:11px}
-  #page-overview .category-tile small{font-size:9px}
+  #page-overview .overview-dashboard-grid #upcoming-list{max-height:190px !important}
 }
 
 </style>
