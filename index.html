@@ -431,6 +431,55 @@ h1,h2,h3,h4,.brand strong,.stat .value,.modal-head h2,.setup h2{
   }
 }
 
+
+
+/* Dashboard: programação e supermercado com larguras idênticas */
+#page-overview .overview-main-grid,
+#page-overview .overview-grid.overview-main-grid{
+  display:grid !important;
+  grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+  width:100% !important;
+  align-items:stretch !important;
+  gap:18px !important;
+}
+#page-overview .overview-main-grid > .overview-schedule-card,
+#page-overview .overview-main-grid > .overview-grocery-card{
+  width:100% !important;
+  min-width:0 !important;
+  max-width:none !important;
+  box-sizing:border-box !important;
+}
+@media(max-width:1100px){
+  #page-overview .overview-main-grid,
+  #page-overview .overview-grid.overview-main-grid{
+    grid-template-columns:minmax(0,1fr) !important;
+  }
+}
+
+
+
+/* Correção estrutural: classes aplicadas aos cards reais do dashboard */
+#page-overview .overview-main-grid{
+  display:grid !important;
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr) !important;
+  gap:18px !important;
+  width:100% !important;
+  align-items:stretch !important;
+}
+#page-overview .overview-main-grid > .overview-schedule-card,
+#page-overview .overview-main-grid > .overview-grocery-card{
+  grid-column:auto !important;
+  width:100% !important;
+  min-width:0 !important;
+  max-width:none !important;
+  box-sizing:border-box !important;
+}
+@media(max-width:1100px){
+  #page-overview .overview-main-grid{
+    grid-template-columns:minmax(0,1fr) !important;
+  }
+}
+
 </style>
 </head>
 <body>
@@ -505,9 +554,9 @@ h1,h2,h3,h4,.brand strong,.stat .value,.modal-head h2,.setup h2{
    <div class="card category-tile"><div class="stat-icon bg-blue blue">▣</div><div><strong>Trabalho</strong><small id="count-work">0 tarefas abertas</small></div></div>
    <div class="card category-tile"><div class="stat-icon bg-orange orange">◇</div><div><strong>Compras</strong><small id="count-shopping">0 itens pendentes</small></div></div>
   </div>
-  <div class="grid overview-grid">
-   <div class="card"><div class="card-head"><h3>Minha programação de hoje</h3><button class="text-btn" data-go="calendar">Abrir agenda →</button></div><div class="progress-meta"><span>Progresso do dia</span><strong id="progress-label">0%</strong></div><div class="progressline"><span id="progress-bar" style="width:0%"></span></div><div class="task-list" id="today-list"></div></div>
-   <div class="card"><div class="card-head"><h3>Lista de supermercado</h3><div style="display:flex;gap:10px;align-items:center"><button class="text-btn" data-add="grocery">＋ Adicionar</button><button class="text-btn" data-go="grocery">Abrir lista →</button></div></div><div class="progress-meta"><span>Itens comprados</span><strong id="overview-grocery-progress">0 / 0</strong></div><div class="progressline"><span id="overview-grocery-bar" style="width:0%"></span></div><div id="overview-grocery"></div></div>
+  <div class="grid overview-grid overview-main-grid">
+   <div class="card overview-schedule-card"><div class="card-head"><h3>Minha programação de hoje</h3><button class="text-btn" data-go="calendar">Abrir agenda →</button></div><div class="progress-meta"><span>Progresso do dia</span><strong id="progress-label">0%</strong></div><div class="progressline"><span id="progress-bar" style="width:0%"></span></div><div class="task-list" id="today-list"></div></div>
+   <div class="card overview-grocery-card"><div class="card-head"><h3>Lista de supermercado</h3><div style="display:flex;gap:10px;align-items:center"><button class="text-btn" data-add="grocery">＋ Adicionar</button><button class="text-btn" data-go="grocery">Abrir lista →</button></div></div><div class="progress-meta"><span>Itens comprados</span><strong id="overview-grocery-progress">0 / 0</strong></div><div class="progressline"><span id="overview-grocery-bar" style="width:0%"></span></div><div id="overview-grocery"></div></div>
   </div>
   <div class="grid overview-grid">
    <div class="card"><div class="card-head"><h3>Prioridades</h3></div><div class="task-list" id="priority-list"></div></div>
