@@ -101,10 +101,63 @@ body{font-size:15px;line-height:1.5}
 }
 .brandmark svg{width:27px;height:27px;display:block}
 
+
+/* Tela inicial de autenticação */
+.auth-gate{position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;padding:24px;background:radial-gradient(circle at 12% 10%,rgba(82,104,216,.12),transparent 34%),radial-gradient(circle at 90% 90%,rgba(35,155,117,.10),transparent 32%),var(--bg)}
+.auth-gate.hidden{display:none}
+.app.auth-locked{display:none}
+.auth-panel{width:min(100%,460px);background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:34px;box-shadow:0 24px 80px rgba(25,38,70,.13)}
+.auth-brand{display:flex;align-items:center;gap:12px;margin-bottom:38px}
+.auth-logo{width:48px;height:48px;border-radius:15px;background:#DCFCE7;display:grid;place-items:center;font-size:25px}
+.auth-brand strong{display:block;font:800 18px Manrope;color:var(--text)}
+.auth-brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:1px;margin-top:3px}
+.auth-kicker{font-size:10px;letter-spacing:1.5px;color:var(--primary);font-weight:800}
+.auth-intro h1{font:800 27px Manrope;letter-spacing:-.7px;margin:9px 0}
+.auth-intro p{color:var(--muted);line-height:1.6;margin:0 0 25px}
+.auth-form{display:grid;gap:9px}
+.auth-form label{font-size:12px;font-weight:700;margin-top:5px}
+.auth-form input{width:100%;padding:13px 14px;border:1px solid var(--line);border-radius:11px;background:var(--surface2);color:var(--text);outline:none}
+.auth-form input:focus{border-color:var(--primary);box-shadow:0 0 0 3px var(--primary-soft)}
+.auth-submit{width:100%;justify-content:center;padding:13px;margin-top:10px}
+.auth-actions{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:18px}
+.auth-link{border:0;background:transparent;color:var(--primary);font-weight:700;font-size:12px;padding:5px 0}
+.auth-link:hover{text-decoration:underline}
+.auth-feedback{min-height:18px;color:var(--red);font-size:12px;line-height:1.5;margin:12px 0 0}
+.auth-security{border-top:1px solid var(--line);padding-top:16px;margin-top:20px;color:var(--muted);font-size:11px;line-height:1.55}
+@media(max-width:520px){.auth-panel{padding:26px 22px;border-radius:19px}.auth-brand{margin-bottom:30px}.auth-intro h1{font-size:24px}}
+
 </style>
 </head>
 <body>
-<div class="app">
+
+<div class="auth-gate" id="authGate">
+  <div class="auth-panel">
+    <div class="auth-brand">
+      <div class="auth-logo">🚀</div>
+      <div><strong>Meu Organizador</strong><small>GESTÃO PESSOAL</small></div>
+    </div>
+    <div class="auth-intro">
+      <span class="auth-kicker">SEU ESPAÇO PESSOAL</span>
+      <h1 id="auth-title">Entre na sua conta</h1>
+      <p id="auth-description">Acesse suas tarefas, compromissos, listas e objetivos em qualquer dispositivo.</p>
+    </div>
+    <form id="authForm" class="auth-form">
+      <label for="authEmail">E-mail</label>
+      <input id="authEmail" type="email" autocomplete="username" placeholder="seuemail@exemplo.com" required>
+      <label for="authPassword">Senha</label>
+      <input id="authPassword" type="password" autocomplete="current-password" placeholder="Sua senha" minlength="6" required>
+      <button class="btn primary auth-submit" id="authSubmit" type="submit">Entrar</button>
+    </form>
+    <div class="auth-actions">
+      <button class="auth-link" id="authCreate" type="button">Criar uma conta</button>
+      <button class="auth-link" id="authRecover" type="button">Esqueci minha senha</button>
+    </div>
+    <p class="auth-feedback" id="authFeedback" role="status"></p>
+    <div class="auth-security">Seus dados são sincronizados pela sua conta Firebase e ficam associados ao seu usuário.</div>
+  </div>
+</div>
+
+<div class="app auth-locked" id="mainApp">
 <aside class="sidebar" id="sidebar">
  <div class="brand"><div class="brandmark" aria-label="Logo Meu Organizador"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
 <path d="M39.8 7.5c-9.2 2.2-17.4 9.1-21.1 18.1l-2.2 7.1 14.8 14.8 7.1-2.2c9-3.7 15.9-11.9 18.1-21.1 1.4-5.7 1.7-11.6 1.4-16.7-5.1-.3-11 .0-16.1 1.4Z" fill="#16A34A"/>
@@ -279,34 +332,62 @@ async function importLocalData(){
     toast('Importação parcial: '+imported+' de '+local.length+'. '+(error.message||'erro desconhecido'));
   }
 }
-async function signInOrCreate(){
-  const email=prompt('Informe seu e-mail:');if(!email)return;
-  const cleanEmail=email.trim().toLowerCase();
-  const password=prompt('Informe sua senha (mínimo de 6 caracteres):');if(!password)return;
+function setAuthScreen(show, message=''){
+  const gate=$('#authGate'),app=$('#mainApp');
+  if(show){gate?.classList.remove('hidden');app?.classList.add('auth-locked')}
+  else{gate?.classList.add('hidden');app?.classList.remove('auth-locked')}
+  if(message)$('#authFeedback').textContent=message;
+}
+function authErrorMessage(error){
+  const code=error?.code||'';
+  if(code==='auth/email-already-in-use')return 'Este e-mail já possui uma conta. Entre ou recupere sua senha.';
+  if(code==='auth/invalid-email')return 'Informe um endereço de e-mail válido.';
+  if(code==='auth/weak-password')return 'A senha deve ter pelo menos 6 caracteres.';
+  if(['auth/wrong-password','auth/invalid-credential','auth/invalid-login-credentials','auth/user-not-found'].includes(code))return 'E-mail ou senha incorretos. Confira os dados ou recupere sua senha.';
+  if(code==='auth/too-many-requests')return 'Muitas tentativas. Aguarde alguns minutos e tente novamente.';
+  return error?.message||'Não foi possível autenticar. Tente novamente.';
+}
+async function completeAuthentication(credential){
+  user=credential.user;mode='cloud';setConnected();
+  setAuthScreen(false);
+  try{
+    await loadCloud();
+    const local=(()=>{try{return JSON.parse(localStorage.getItem(demoKey)||'[]')}catch{return []}})();
+    if(items.length===0&&local.length){
+      if(confirm('Sua conta ainda não possui registros na nuvem. Deseja importar os '+local.length+' registros salvos neste navegador?'))await importLocalData();
+    }
+    updateLocalCount();render();toast('Conta conectada. Sincronização ativa.');
+  }catch(error){
+    toast('Conta conectada, mas houve falha ao carregar os dados: '+authErrorMessage(error));
+  }
+}
+async function signInOrCreate(createAccount=false){
+  const email=$('#authEmail').value.trim().toLowerCase();
+  const password=$('#authPassword').value;
+  const feedback=$('#authFeedback');
+  feedback.textContent='';
+  if(!email||!password){feedback.textContent='Informe seu e-mail e sua senha.';return}
+  if(!auth){feedback.textContent='A conexão com o Firebase não foi inicializada. Recarregue a página.';return}
+  const submit=$('#authSubmit');submit.disabled=true;submit.textContent=createAccount?'Criando conta…':'Entrando…';
+  try{
+    const credential=createAccount
+      ? await auth.createUserWithEmailAndPassword(email,password)
+      : await auth.signInWithEmailAndPassword(email,password);
+    await completeAuthentication(credential);
+  }catch(error){feedback.textContent=authErrorMessage(error)}
+  finally{submit.disabled=false;submit.textContent=createAccount?'Criar conta':'Entrar'}
+}
+async function recoverPassword(){
+  const email=$('#authEmail').value.trim().toLowerCase();
+  if(!email){$('#authFeedback').textContent='Informe seu e-mail para receber o link de recuperação.';$('#authEmail').focus();return}
   try{
     if(!auth)throw new Error('A conexão com o Firebase não foi inicializada. Recarregue a página.');
-    const localBefore=(()=>{try{return JSON.parse(localStorage.getItem(demoKey)||'[]')}catch{return []}})();
-    try{
-      await auth.signInWithEmailAndPassword(cleanEmail,password);
-    }catch(loginError){
-      if(loginError.code==='auth/user-not-found'){
-        const create=confirm('Não existe uma conta com este e-mail. Deseja criar uma conta agora?');
-        if(!create)return;
-        await auth.createUserWithEmailAndPassword(cleanEmail,password);
-      }else if(['auth/wrong-password','auth/invalid-credential','auth/invalid-login-credentials'].includes(loginError.code)){
-        throw new Error('E-mail ou senha incorretos. Se já criou a conta, use “Recuperar senha” para definir uma nova senha.');
-      }else if(loginError.code==='auth/email-already-in-use'){
-        throw new Error('Este e-mail já possui uma conta. Use “Recuperar senha” se não lembrar a senha.');
-      }else throw loginError;
-    }
-    user=auth.currentUser;mode='cloud';setConnected();
-    await loadCloud();
-    if(items.length===0&&localBefore.length){
-      if(confirm('Sua conta ainda não possui registros. Deseja importar os '+localBefore.length+' registros deste navegador?'))await importLocalData();
-    }
-    updateLocalCount();toast('Conectado ao Firebase. Sincronização ativa.');
-  }catch(error){toast('Falha na autenticação: '+(error.message||'erro desconhecido'))}
+    await auth.sendPasswordResetEmail(email);
+    $('#authFeedback').style.color='var(--green)';
+    $('#authFeedback').textContent='Link de recuperação enviado. Verifique sua caixa de entrada e a pasta de spam.';
+  }catch(error){$('#authFeedback').style.color='var(--red)';$('#authFeedback').textContent=authErrorMessage(error)}
 }
+
 function setConnected(){
   mode='cloud';$('#connection-label').textContent='Sincronizado na nuvem';
   $('#settings-connection').textContent='Conectado';$('#account-status').textContent='Conectado';
@@ -320,15 +401,7 @@ async function disconnect(){
   $('#connection-label').textContent='Modo local';$('#settings-connection').textContent='Modo local';
   $('#account-status').textContent='Desconectado';$('#user-name').textContent='Meu espaço';
   $('#avatar').textContent='M';$('#sync-status').textContent='Os dados estão armazenados neste navegador.';
-  updateLocalCount();render();toast('Sessão encerrada.');
-}
-async function recoverPassword(){
-  const email=prompt('Informe o e-mail cadastrado para receber o link de recuperação:');if(!email)return;
-  try{
-    if(!auth)throw new Error('A conexão com o Firebase não foi inicializada. Recarregue a página.');
-    await auth.sendPasswordResetEmail(email.trim().toLowerCase());
-    toast('E-mail de recuperação enviado. Verifique também a pasta de spam.');
-  }catch(error){toast('Não foi possível solicitar a recuperação: '+(error.message||'erro desconhecido'))}
+  updateLocalCount();render();setAuthScreen(true);toast('Sessão encerrada.');
 }
 async function syncNow(){
   if(!user){toast('Entre na sua conta para sincronizar.');return}
@@ -354,9 +427,14 @@ function toggleGrocery(id){let x=items.find(i=>i.id===id);if(!x)return;x.status=
 document.addEventListener('click',e=>{let p=e.target.closest('[data-page]');if(p)switchPage(p.dataset.page);let go=e.target.closest('[data-go]');if(go)switchPage(go.dataset.go);let add=e.target.closest('[data-add]');if(add)openModal(add.dataset.add);let edit=e.target.closest('[data-edit]');if(edit){let x=items.find(i=>i.id===edit.dataset.edit);if(x)openModal(x.type,x.id)}let del=e.target.closest('[data-delete]');if(del)removeItem(del.dataset.delete);let tog=e.target.closest('[data-toggle]');if(tog)toggleTask(tog.dataset.toggle);let gro=e.target.closest('[data-grocery]');if(gro)toggleGrocery(gro.dataset.grocery);let day=e.target.closest('[data-day]');if(day){selectedDate=day.dataset.day;renderCalendar()}let view=e.target.closest('[data-view]');if(view){views[view.dataset.area]=view.dataset.view;$$(`[data-area="${view.dataset.area}"]`).forEach(b=>b.classList.toggle('active',b===view));renderTasks(view.dataset.area)}let th=e.target.closest('[data-theme-choice]');if(th)setTheme(th.dataset.themeChoice)});
 $('#quickTask').onclick=()=>openModal('house');$('#quickShopping').onclick=()=>openModal('shopping');$('#calendarAdd').onclick=()=>openModal('house');$('#closeModal').onclick=$('#cancelModal').onclick=()=>$('#modalBackdrop').classList.remove('open');$('#themeBtn').onclick=()=>setTheme(document.documentElement.dataset.theme==='dark'?'light':'dark');$('#menuBtn').onclick=()=>$('#sidebar').classList.toggle('open');$('#prevMonth').onclick=()=>{calendarDate.setMonth(calendarDate.getMonth()-1);renderCalendar()};$('#nextMonth').onclick=()=>{calendarDate.setMonth(calendarDate.getMonth()+1);renderCalendar()};$('#new-grocery-list').onclick=()=>{groceryListId='lista-'+uid();toast('Nova lista criada. Adicione os produtos.')};$('#repeat-grocery').onclick=()=>{let old=items.filter(x=>x.type==='grocery').slice(-30);if(!old.length){toast('Não há lista anterior para repetir.');return}let id='lista-'+uid();old.forEach(x=>{let n={...x,id:uid(),list_id:id,status:'pending',paid:0,created_at:new Date().toISOString()};items.unshift(n);persist(n,false)});groceryListId=id;render();toast('Lista anterior copiada.')};
 ['house','work'].forEach(a=>{$('#search-'+a).addEventListener('input',()=>renderTasks(a));$('#filter-'+a).addEventListener('change',()=>renderTasks(a))});['shopping','grocery'].forEach(a=>{$('#search-'+a).addEventListener('input',a==='shopping'?renderShopping:renderGrocery)});$('#filter-shopping').onchange=renderShopping;$('#history-filter').onchange=renderHistory;
-$('#authBtn').onclick=signInOrCreate;$('#signOutBtn').onclick=disconnect;$('#recoverBtn').onclick=recoverPassword;$('#syncNowBtn').onclick=syncNow;$('#importLocalBtn').onclick=importLocalData;
+$('#authBtn').onclick=()=>user?toast('Você já está conectado.'):setAuthScreen(true);$('#signOutBtn').onclick=disconnect;$('#recoverBtn').onclick=recoverPassword;$('#syncNowBtn').onclick=syncNow;$('#importLocalBtn').onclick=importLocalData;
 async function boot(){
   initTheme();loadDemo();
+  $('#authForm').addEventListener('submit',e=>{e.preventDefault();signInOrCreate(false)});
+  $('#authCreate').onclick=()=>signInOrCreate(true);
+  $('#authRecover').onclick=recoverPassword;
+  $('#authPassword').addEventListener('input',()=>{if($('#authFeedback').textContent){$('#authFeedback').textContent='';$('#authFeedback').style.color='var(--red)'}});
+  setAuthScreen(true);
   $('#date-label').textContent=new Date().toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'});
   let saved=localStorage.getItem('organizador-theme-choice');if(saved)setTheme(saved);
   updateLocalCount();render();
@@ -364,10 +442,10 @@ async function boot(){
     initFirebase();
     auth.onAuthStateChanged(async firebaseUser=>{
       if(firebaseUser){
-        user=firebaseUser;mode='cloud';setConnected();
+        user=firebaseUser;mode='cloud';setConnected();setAuthScreen(false);
         try{await loadCloud()}catch(error){console.error(error)}
       }else{
-        user=null;mode='demo';loadDemo();
+        user=null;mode='demo';loadDemo();setAuthScreen(true);
         $('#connection-label').textContent='Modo local';
         $('#settings-connection').textContent='Modo local';
         $('#account-status').textContent='Desconectado';
