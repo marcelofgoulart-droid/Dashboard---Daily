@@ -126,6 +126,137 @@ body{font-size:15px;line-height:1.5}
 .auth-security{border-top:1px solid var(--line);padding-top:16px;margin-top:20px;color:var(--muted);font-size:11px;line-height:1.55}
 @media(max-width:520px){.auth-panel{padding:26px 22px;border-radius:19px}.auth-brand{margin-bottom:30px}.auth-intro h1{font-size:24px}}
 
+
+/* Revisão global de tipografia, espaçamento e consistência visual */
+:root{
+  --radius:15px;
+  --shadow:0 3px 14px rgba(28,39,65,.045);
+  --font-body:15px;
+}
+body{
+  font-family:'DM Sans',system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  font-size:15px;
+  line-height:1.55;
+  letter-spacing:.005em;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+button,input,select,textarea{font-family:inherit;font-size:14px;line-height:1.4}
+h1,h2,h3,h4,.brand strong,.stat .value,.modal-head h2,.setup h2{
+  font-family:'Manrope','DM Sans',sans-serif;
+  letter-spacing:-.025em;
+}
+.sidebar{padding:25px 16px}
+.brand{padding-bottom:30px}
+.brand strong{font-size:17px;letter-spacing:-.035em}
+.brand small{font-size:11px;letter-spacing:.035em}
+.nav-label{font-size:11px;letter-spacing:1.15px;padding:16px 12px 9px}
+.nav{gap:5px}
+.nav button{font-size:14px;line-height:1.35;padding:11px 13px;border-radius:10px}
+.ico{font-size:18px}
+.profile strong{font-size:13px}
+.profile small{font-size:12px}
+.main{padding:30px 38px 64px}
+.topbar{margin-bottom:30px}
+.eyebrow{font-size:12px;letter-spacing:1px}
+.page-title{font-size:29px;line-height:1.2;letter-spacing:-.04em}
+.top-actions{gap:10px}
+.btn{min-height:40px;padding:10px 15px;border-radius:10px;font-size:14px;font-weight:650}
+.btn.iconbtn{width:42px;height:42px}
+.grid{gap:18px}
+.card{padding:20px;border-radius:var(--radius);box-shadow:var(--shadow)}
+.card-head{margin-bottom:17px}
+.card-head h3{font-size:16px;line-height:1.35;letter-spacing:-.02em}
+.text-btn{font-size:13px}
+.progress-meta{font-size:12px;margin:13px 0 9px}
+.progressline{height:7px}
+.task-row{gap:12px;padding:13px 0}
+.check{width:20px;height:20px;border-radius:6px}
+.task-main strong{font-size:14px;line-height:1.4;font-weight:650}
+.task-main small{font-size:12px;line-height:1.45}
+.pill{font-size:11px;padding:5px 9px}
+.category-tile{padding:16px;gap:13px}
+.category-tile .stat-icon{width:44px;height:44px;border-radius:12px}
+.category-tile strong{font-size:14px}
+.category-tile small{font-size:12px;line-height:1.4}
+.section-toolbar{margin-bottom:19px}
+.filters{gap:9px}
+.field,.search{min-height:42px;padding:10px 13px;border-radius:10px;font-size:14px}
+.search{min-width:240px}
+.table-head,.table-item{padding:14px 20px;gap:14px}
+.table-head{font-size:11px;letter-spacing:.7px}
+.table-item strong{font-size:14px}
+.table-item small{font-size:12px;line-height:1.45}
+.row-actions{gap:7px}
+.mini-btn{font-size:14px;padding:7px}
+.empty{padding:38px 18px;font-size:14px;line-height:1.6}
+.empty b{font-size:14px}
+.calendar{gap:7px}
+.weekday{font-size:11px;padding:8px}
+.day{min-height:100px;border-radius:11px;padding:9px}
+.daynum{font-size:13px}
+.event-dot{font-size:10px;line-height:1.35;padding:4px 5px}
+.kanban{gap:14px}
+.kanban-col{border-radius:13px;padding:14px}
+.kanban-title{font-size:13px}
+.kanban-card{border-radius:11px;padding:13px}
+.kanban-card strong{font-size:13px;line-height:1.4}
+.kanban-card small{font-size:11px}
+.grocery-item{gap:13px;padding:13px 0}
+.grocery-item .name strong{font-size:14px;line-height:1.4}
+.grocery-item .name small{font-size:12px;line-height:1.45}
+.modal{border-radius:18px;padding:25px}
+.modal-head h2{font-size:21px}
+.form-grid{gap:14px}
+.form-group{gap:7px}
+.form-group label{font-size:12px}
+.form-group input,.form-group select,.form-group textarea{font-size:14px;padding:12px 13px;border-radius:10px;line-height:1.45}
+.form-group textarea{min-height:92px}
+.subtabs{gap:8px;margin-bottom:16px}
+.subtabs button{font-size:12px;padding:9px 13px;border-radius:9px}
+.notice{font-size:13px;line-height:1.6;padding:14px;border-radius:11px}
+.codebox{font-size:12px;line-height:1.6}
+.toast{font-size:14px;line-height:1.45;border-radius:11px}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{
+  outline:3px solid color-mix(in srgb,var(--primary) 30%,transparent);
+  outline-offset:2px;
+}
+@media(min-width:1500px){
+  .main{padding-left:46px;padding-right:46px}
+  .grid{gap:20px}
+  .card{padding:22px}
+}
+@media(max-width:1100px){
+  .main{padding:25px 25px 55px}
+  .page-title{font-size:27px}
+  .card{padding:18px}
+}
+@media(max-width:720px){
+  body{font-size:14px}
+  .main{padding:18px 15px 82px}
+  .topbar{margin-bottom:22px;align-items:center}
+  .page-title{font-size:24px}
+  .eyebrow{font-size:11px}
+  .top-actions{gap:7px}
+  .btn{font-size:13px;padding:9px 11px;min-height:38px}
+  .card{padding:16px;border-radius:13px}
+  .card-head h3{font-size:15px}
+  .task-main strong,.grocery-item .name strong{font-size:13px}
+  .task-main small,.grocery-item .name small,.category-tile small{font-size:11px}
+  .field,.search{font-size:13px;min-height:40px}
+  .search{min-width:0;width:min(100%,260px)}
+  .table-item{padding:12px 15px}
+  .modal{padding:20px;border-radius:16px}
+}
+@media(max-width:420px){
+  .page-title{font-size:22px}
+  .main{padding-left:12px;padding-right:12px}
+  .card{padding:14px}
+  .card-head{align-items:flex-start}
+  .form-grid{grid-template-columns:1fr}
+  .form-group.full{grid-column:auto}
+}
+
 </style>
 </head>
 <body>
