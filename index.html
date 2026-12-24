@@ -354,6 +354,47 @@ h1,h2,h3,h4,.brand strong,.stat .value,.modal-head h2,.setup h2{
   .btn{font-size:13px !important}
 }
 
+
+
+/* Correção final: alinhar a faixa de categorias à largura dos cards inferiores */
+.category-grid,
+.overview-category-grid,
+.overview .category-grid,
+.overview .overview-category-grid{
+  width:100% !important;
+  max-width:none !important;
+  margin-left:0 !important;
+  margin-right:0 !important;
+  grid-template-columns:repeat(3,minmax(0,1fr)) !important;
+  justify-content:stretch !important;
+  box-sizing:border-box !important;
+}
+.category-grid>.card,
+.category-grid>.category-tile,
+.overview-category-grid>.card,
+.overview-category-grid>.category-tile{
+  width:100% !important;
+  max-width:none !important;
+  min-width:0 !important;
+  box-sizing:border-box !important;
+}
+@media(max-width:1100px){
+  .category-grid,
+  .overview-category-grid,
+  .overview .category-grid,
+  .overview .overview-category-grid{
+    grid-template-columns:repeat(3,minmax(0,1fr)) !important;
+  }
+}
+@media(max-width:720px){
+  .category-grid,
+  .overview-category-grid,
+  .overview .category-grid,
+  .overview .overview-category-grid{
+    grid-template-columns:minmax(0,1fr) !important;
+  }
+}
+
 </style>
 </head>
 <body>
