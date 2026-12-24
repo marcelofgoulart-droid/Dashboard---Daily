@@ -1073,6 +1073,99 @@ h1,h2,h3,h4,.brand strong,.stat .value,.modal-head h2,.setup h2{
   }
 }
 
+
+
+/* Ajuste de proporção: cards equilibrados por linha e altura orientada pelo conteúdo */
+#page-overview .overview-dashboard-grid{
+  display:grid !important;
+  grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+  grid-auto-rows:auto !important;
+  align-items:stretch !important;
+  gap:20px !important;
+}
+#page-overview .overview-dashboard-grid>.card{
+  height:auto !important;
+  min-height:250px !important;
+  max-height:430px !important;
+  align-self:stretch !important;
+  display:flex !important;
+  flex-direction:column !important;
+  overflow:hidden !important;
+  padding:23px 24px !important;
+  box-sizing:border-box !important;
+}
+#page-overview .overview-dashboard-grid #today-list,
+#page-overview .overview-dashboard-grid #overview-grocery,
+#page-overview .overview-dashboard-grid #priority-list,
+#page-overview .overview-dashboard-grid #upcoming-list{
+  flex:0 1 auto !important;
+  min-height:0 !important;
+  max-height:315px !important;
+  overflow-y:auto !important;
+  overflow-x:hidden !important;
+  overscroll-behavior:contain;
+}
+#page-overview .overview-dashboard-grid .empty{
+  min-height:150px !important;
+  flex:1 0 150px !important;
+  display:flex !important;
+  align-items:center !important;
+  justify-content:center !important;
+}
+#page-overview .overview-dashboard-grid .card-head{
+  flex:0 0 auto !important;
+  margin-bottom:14px !important;
+}
+#page-overview .overview-dashboard-grid .progress-meta,
+#page-overview .overview-dashboard-grid .progressline{
+  flex:0 0 auto !important;
+}
+@media(max-width:900px){
+  #page-overview .overview-dashboard-grid{
+    grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+    gap:15px !important;
+  }
+  #page-overview .overview-dashboard-grid>.card{
+    min-height:230px !important;
+    max-height:390px !important;
+    padding:19px !important;
+  }
+  #page-overview .overview-dashboard-grid #today-list,
+  #page-overview .overview-dashboard-grid #overview-grocery,
+  #page-overview .overview-dashboard-grid #priority-list,
+  #page-overview .overview-dashboard-grid #upcoming-list{
+    max-height:275px !important;
+  }
+}
+@media(max-width:680px){
+  #page-overview .overview-dashboard-grid{
+    grid-template-columns:minmax(0,1fr) !important;
+    gap:13px !important;
+  }
+  #page-overview .overview-dashboard-grid>.card{
+    min-height:190px !important;
+    max-height:370px !important;
+    padding:17px !important;
+  }
+  #page-overview .overview-dashboard-grid #today-list,
+  #page-overview .overview-dashboard-grid #overview-grocery,
+  #page-overview .overview-dashboard-grid #priority-list,
+  #page-overview .overview-dashboard-grid #upcoming-list{
+    max-height:260px !important;
+  }
+  #page-overview .overview-dashboard-grid .empty{
+    min-height:105px !important;
+    flex-basis:105px !important;
+  }
+}
+@media(max-width:360px){
+  #page-overview .overview-dashboard-grid>.card{
+    min-height:175px !important;
+    max-height:340px !important;
+    padding:15px !important;
+  }
+}
+
 </style>
 </head>
 <body>
