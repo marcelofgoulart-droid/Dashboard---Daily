@@ -671,6 +671,75 @@ h1,h2,h3,h4,.brand strong,.stat .value,.modal-head h2,.setup h2{
   #page-overview .card-head h3{font-size:14px !important}
 }
 
+
+
+/* Dashboard em quatro cards quadrados, com dimensões rigorosamente iguais */
+#page-overview .overview-dashboard-grid{
+  display:grid !important;
+  grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+  grid-auto-rows:1fr !important;
+  gap:18px !important;
+  width:100% !important;
+  align-items:stretch !important;
+}
+#page-overview .overview-dashboard-grid > .card{
+  width:100% !important;
+  min-width:0 !important;
+  min-height:0 !important;
+  height:auto !important;
+  max-height:none !important;
+  aspect-ratio:1 / 1 !important;
+  box-sizing:border-box !important;
+  display:flex !important;
+  flex-direction:column !important;
+  overflow:hidden !important;
+  padding:22px !important;
+}
+#page-overview .overview-dashboard-grid .card-head{
+  flex:0 0 auto !important;
+  min-width:0;
+  flex-wrap:wrap;
+}
+#page-overview .overview-dashboard-grid #today-list,
+#page-overview .overview-dashboard-grid #overview-grocery,
+#page-overview .overview-dashboard-grid #priority-list,
+#page-overview .overview-dashboard-grid #upcoming-list{
+  flex:1 1 auto !important;
+  min-height:0 !important;
+  overflow-y:auto !important;
+  overflow-x:hidden !important;
+  overscroll-behavior:contain;
+  scrollbar-width:thin;
+  scrollbar-color:#b8c0ce transparent;
+  padding-right:5px;
+}
+#page-overview .overview-dashboard-grid #today-list::-webkit-scrollbar,
+#page-overview .overview-dashboard-grid #overview-grocery::-webkit-scrollbar,
+#page-overview .overview-dashboard-grid #priority-list::-webkit-scrollbar,
+#page-overview .overview-dashboard-grid #upcoming-list::-webkit-scrollbar{width:7px}
+#page-overview .overview-dashboard-grid #today-list::-webkit-scrollbar-thumb,
+#page-overview .overview-dashboard-grid #overview-grocery::-webkit-scrollbar-thumb,
+#page-overview .overview-dashboard-grid #priority-list::-webkit-scrollbar-thumb,
+#page-overview .overview-dashboard-grid #upcoming-list::-webkit-scrollbar-thumb{
+  background:#b8c0ce;border-radius:10px
+}
+#page-overview .overview-dashboard-grid .progress-meta{flex:0 0 auto}
+#page-overview .overview-dashboard-grid .progressline{flex:0 0 auto}
+@media(max-width:700px){
+  #page-overview .overview-dashboard-grid{
+    grid-template-columns:minmax(0,1fr) !important;
+    gap:14px !important;
+  }
+  #page-overview .overview-dashboard-grid > .card{
+    padding:17px !important;
+  }
+}
+@media(max-width:380px){
+  #page-overview .overview-dashboard-grid{gap:11px !important}
+  #page-overview .overview-dashboard-grid > .card{padding:14px !important}
+  #page-overview .overview-dashboard-grid .card-head h3{font-size:15px !important}
+}
+
 </style>
 </head>
 <body>
@@ -745,11 +814,9 @@ h1,h2,h3,h4,.brand strong,.stat .value,.modal-head h2,.setup h2{
    <div class="card category-tile"><div class="stat-icon bg-blue blue">▣</div><div><strong>Trabalho</strong><small id="count-work">0 tarefas abertas</small></div></div>
    <div class="card category-tile"><div class="stat-icon bg-orange orange">◇</div><div><strong>Compras</strong><small id="count-shopping">0 itens pendentes</small></div></div>
   </div>
-  <div class="grid overview-grid overview-main-grid">
+  <div class="grid overview-grid overview-dashboard-grid">
    <div class="card overview-schedule-card"><div class="card-head"><h3>Minha programação de hoje</h3><button class="text-btn" data-go="calendar">Abrir agenda →</button></div><div class="progress-meta"><span>Progresso do dia</span><strong id="progress-label">0%</strong></div><div class="progressline"><span id="progress-bar" style="width:0%"></span></div><div class="task-list" id="today-list"></div></div>
    <div class="card overview-grocery-card"><div class="card-head"><h3>Lista de supermercado</h3><div style="display:flex;gap:10px;align-items:center"><button class="text-btn" data-add="grocery">＋ Adicionar</button><button class="text-btn" data-go="grocery">Abrir lista →</button></div></div><div class="progress-meta"><span>Itens comprados</span><strong id="overview-grocery-progress">0 / 0</strong></div><div class="progressline"><span id="overview-grocery-bar" style="width:0%"></span></div><div id="overview-grocery"></div></div>
-  </div>
-  <div class="grid overview-grid overview-secondary-grid">
    <div class="card overview-priorities-card"><div class="card-head"><h3>Prioridades</h3></div><div class="task-list" id="priority-list"></div></div>
    <div class="card overview-upcoming-card"><div class="card-head"><h3>Próximos dias</h3><button class="text-btn" data-go="calendar">Ver calendário →</button></div><div class="task-list" id="upcoming-list"></div></div>
   </div>
