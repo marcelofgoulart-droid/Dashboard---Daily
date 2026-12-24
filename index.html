@@ -10,7 +10,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<script src="https://cdn.jsdelivr.net/npm/appwrite@17.0.0"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
 <style>
 :root{--bg:#f4f6fa;--surface:#fff;--surface2:#f8fafc;--text:#172033;--muted:#738096;--line:#e6eaf0;--primary:#5268d8;--primary-soft:#eef0ff;--green:#239b75;--green-soft:#e8f7f1;--blue:#3979d8;--blue-soft:#eaf2ff;--orange:#c98232;--orange-soft:#fff4e7;--purple:#8862c6;--purple-soft:#f3edff;--red:#d65b65;--red-soft:#fff0f1;--shadow:0 8px 28px rgba(28,39,65,.06);--radius:16px}
 [data-theme=dark]{--bg:#101522;--surface:#171f2e;--surface2:#1d2738;--text:#edf2fa;--muted:#9aa8bc;--line:#2b374a;--primary:#8795ff;--primary-soft:#292f50;--green:#62c8a2;--green-soft:#203b37;--blue:#79aaff;--blue-soft:#20344f;--orange:#e5ad68;--orange-soft:#443526;--purple:#b69ae9;--purple-soft:#342a4b;--red:#f08a92;--red-soft:#462a32;--shadow:0 8px 28px rgba(0,0,0,.18)}
@@ -172,7 +174,7 @@ body{font-size:15px;line-height:1.5}
  <section class="content" id="page-notes"><div class="section-toolbar"><p class="muted">Ideias, lembretes e informações importantes.</p><button class="btn primary" data-add="note">＋ Nova anotação</button></div><div id="notes-list" class="grid category-grid"></div></section>
  <section class="content" id="page-history"><div class="section-toolbar"><p class="muted">Registro das atividades finalizadas.</p><select class="field" id="history-filter"><option value="all">Todas as categorias</option><option value="house">Casa</option><option value="work">Trabalho</option></select></div><div id="history-list"></div></section>
 
- <section class="content" id="page-settings"><div class="card" style="max-width:760px"><div class="card-head"><h3>Preferências de aparência</h3></div><p class="muted">Escolha como deseja visualizar o painel.</p><div class="filters"><button class="btn" data-theme-choice="light">☀ Tema claro</button><button class="btn" data-theme-choice="dark">☾ Tema escuro</button><button class="btn" data-theme-choice="system">◐ Seguir sistema</button></div><hr style="border:0;border-top:1px solid var(--line);margin:22px 0"><div class="card-head"><h3>Sincronização com Appwrite</h3><span class="pill" id="settings-connection">Modo local</span></div><p class="muted">Sua conta Appwrite mantém tarefas, compras, rotinas, metas e anotações sincronizadas entre dispositivos.</p><div class="notice" style="margin-bottom:14px">Projeto: <b>Meu Organizador</b><br>Endpoint: <code>https://nyc.cloud.appwrite.io/v1</code><br>Database: <code>organizador_db</code><br>Table: <code>organizer_items</code></div><div class="filters"><button class="btn primary" id="authBtn">Entrar / criar conta</button><button class="btn" id="signOutBtn">Sair da conta</button><button class="btn" id="recoverBtn">Recuperar senha</button><button class="btn" id="syncNowBtn">Sincronizar agora</button></div><p class="muted" id="sync-status" style="margin-top:12px">Os dados ainda estão armazenados neste navegador.</p><hr style="border:0;border-top:1px solid var(--line);margin:22px 0"><div class="card-head"><h3>Dados locais</h3><span class="pill" id="local-count">0 registros</span></div><p class="muted">Ao entrar pela primeira vez, você poderá importar os registros que já estão salvos neste navegador. A importação não apaga os dados locais.</p><button class="btn" id="importLocalBtn" disabled>Importar dados locais para a nuvem</button><hr style="border:0;border-top:1px solid var(--line);margin:22px 0"><div class="card-head"><h3>Conta</h3><span class="pill" id="account-status">Desconectado</span></div><p class="muted">O cadastro e o login usam e-mail e senha do Appwrite. Não é necessária nenhuma API Key no navegador.</p></div></section>
+ <section class="content" id="page-settings"><div class="card" style="max-width:760px"><div class="card-head"><h3>Preferências de aparência</h3></div><p class="muted">Escolha como deseja visualizar o painel.</p><div class="filters"><button class="btn" data-theme-choice="light">☀ Tema claro</button><button class="btn" data-theme-choice="dark">☾ Tema escuro</button><button class="btn" data-theme-choice="system">◐ Seguir sistema</button></div><hr style="border:0;border-top:1px solid var(--line);margin:22px 0"><div class="card-head"><h3>Sincronização com Firebase</h3><span class="pill" id="settings-connection">Modo local</span></div><p class="muted">Sua conta Firebase mantém tarefas, compras, rotinas, metas e anotações sincronizadas entre dispositivos.</p><div class="notice" style="margin-bottom:14px">Projeto: <b>Meu Organizador</b><br>Projeto Firebase: <code>meu-organizador-1a68c</code><br>Banco: <code>Cloud Firestore</code></div><div class="filters"><button class="btn primary" id="authBtn">Entrar / criar conta</button><button class="btn" id="signOutBtn">Sair da conta</button><button class="btn" id="recoverBtn">Recuperar senha</button><button class="btn" id="syncNowBtn">Sincronizar agora</button></div><p class="muted" id="sync-status" style="margin-top:12px">Os dados ainda estão armazenados neste navegador.</p><hr style="border:0;border-top:1px solid var(--line);margin:22px 0"><div class="card-head"><h3>Dados locais</h3><span class="pill" id="local-count">0 registros</span></div><p class="muted">Ao entrar pela primeira vez, você poderá importar os registros que já estão salvos neste navegador. A importação não apaga os dados locais.</p><button class="btn" id="importLocalBtn" disabled>Importar dados locais para a nuvem</button><hr style="border:0;border-top:1px solid var(--line);margin:22px 0"><div class="card-head"><h3>Conta</h3><span class="pill" id="account-status">Desconectado</span></div><p class="muted">O cadastro, o login e a recuperação de senha usam o Firebase Authentication. A chave de configuração Web do Firebase identifica o projeto; não use chaves privadas ou credenciais de servidor no navegador.</p></div></section>
 </main>
 </div>
 <nav class="bottom-nav" id="bottomNav"><button class="active" data-page="overview"><span>▦</span>Início</button><button data-page="house"><span>⌂</span>Casa</button><button data-page="work"><span>▣</span>Trabalho</button><button data-page="shopping"><span>◇</span>Compras</button><button data-page="grocery"><span>🛒</span>Mercado</button></nav>
@@ -187,10 +189,22 @@ const money=n=>Number(n||0).toLocaleString('pt-BR',{style:'currency',currency:'B
 const dateBR=d=>d?new Date(d+'T12:00:00').toLocaleDateString('pt-BR'):'Sem data';
 const titles={overview:'Visão geral',calendar:'Agenda e calendário',house:'Casa',work:'Trabalho',shopping:'Compras',grocery:'Supermercado',routines:'Rotinas',goals:'Metas e objetivos',notes:'Anotações',history:'Histórico',settings:'Configurações'};
 const areaNames={house:'Casa',work:'Trabalho',shopping:'Compras',grocery:'Supermercado',routine:'Rotina',goal:'Meta',note:'Anotação'};
-let items=[],currentPage='overview',editId=null,formType='house',calendarDate=new Date(),selectedDate=today(),views={house:'list',work:'list'},appClient=null,account=null,tablesDB=null,user=null,mode='demo',groceryListId='active';
-const APPWRITE_ENDPOINT='https://nyc.cloud.appwrite.io/v1',APPWRITE_PROJECT_ID='6b2af1c40003089d975c',APPWRITE_DATABASE_ID='organizador_db',APPWRITE_TABLE_ID='organizer_items';
-const {Client,Account,TablesDB,ID,Query,Permission,Role}=window.Appwrite||{};
-function initAppwrite(){if(!window.Appwrite)throw new Error('O navegador não conseguiu carregar o SDK do Appwrite pelo CDN. Verifique a conexão e tente recarregar.');if(!Client||!Account||!TablesDB)throw new Error('O SDK foi carregado, mas não disponibilizou Client, Account ou TablesDB.');appClient=new Client().setEndpoint(APPWRITE_ENDPOINT).setProject(APPWRITE_PROJECT_ID);account=new Account(appClient);tablesDB=new TablesDB(appClient)}
+let items=[],currentPage='overview',editId=null,formType='house',calendarDate=new Date(),selectedDate=today(),views={house:'list',work:'list'},auth=null,db=null,user=null,mode='demo',groceryListId='active';
+const firebaseConfig={
+  apiKey:"AIzaSyCKLZQdhJNRIRZ5jQp_18N2jga_Atgf73A",
+  authDomain:"meu-organizador-1a68c.firebaseapp.com",
+  projectId:"meu-organizador-1a68c",
+  storageBucket:"meu-organizador-1a68c.firebasestorage.app",
+  messagingSenderId:"256406885344",
+  appId:"1:256406885344:web:c2290fb1e24f25e9b81185",
+  measurementId:"G-DZRQQWTXRJ"
+};
+function initFirebase(){
+  if(!window.firebase)throw new Error('O SDK do Firebase não foi carregado. Verifique a conexão e recarregue a página.');
+  if(!firebase.apps.length)firebase.initializeApp(firebaseConfig);
+  auth=firebase.auth();
+  db=firebase.firestore();
+}
 const demoKey='organizador-demo-items-v1';
 function loadDemo(){try{items=JSON.parse(localStorage.getItem(demoKey)||'[]')}catch{items=[]}}
 function saveDemo(){localStorage.setItem(demoKey,JSON.stringify(items))}
@@ -214,85 +228,112 @@ if(type==='routine'){field('category','Categoria',x?.category||'Casa','select',[
 $('#formFields').innerHTML=f.join('');$('#modalBackdrop').classList.add('open')}
 $('#itemForm').addEventListener('submit',async e=>{e.preventDefault();let data=Object.fromEntries(new FormData(e.target).entries());if(!data.title?.trim()){toast('Informe um título.');return}if(data.price!==undefined)data.price=Number(data.price||0);if(data.paid!==undefined)data.paid=Number(data.paid||0);if(data.progress!==undefined)data.progress=Number(data.progress||0);let obj={...(editId?items.find(i=>i.id===editId):baseItem(formType)),...data,type:formType,updated_at:new Date().toISOString()};if(!editId)obj.id=uid();if(formType==='grocery'&&!obj.list_id)obj.list_id=groceryListId==='active'?getActiveGroceryListId():groceryListId;if(formType==='grocery'&&obj.status==='bought'&&!obj.bought_at)obj.bought_at=new Date().toISOString();if(editId){items=items.map(i=>i.id===editId?obj:i)}else items.unshift(obj);const saved=await persist(obj,!!editId);$('#modalBackdrop').classList.remove('open');e.target.reset();render();if(saved)toast('Informação salva.');});
 async function persist(obj,update=false){
-  if(mode==='cloud'&&tablesDB&&user){
+  if(mode==='cloud'&&db&&user){
     try{
-      const data={owner_id:user.$id,item_type:obj.type,title:String(obj.title||''),payload:JSON.stringify(obj)};
-      if(update){await tablesDB.updateRow({databaseId:APPWRITE_DATABASE_ID,tableId:APPWRITE_TABLE_ID,rowId:obj.id,data});}
-      else{await tablesDB.createRow({databaseId:APPWRITE_DATABASE_ID,tableId:APPWRITE_TABLE_ID,rowId:obj.id||ID.unique(),data,permissions:[Permission.read(Role.user(user.$id)),Permission.update(Role.user(user.$id)),Permission.delete(Role.user(user.$id))]});}
+      await db.collection('users').doc(user.uid).collection('items').doc(String(obj.id)).set({
+        ...obj,owner_id:user.uid,updated_at:new Date().toISOString()
+      },{merge:true});
       $('#sync-status').textContent='Última sincronização: '+new Date().toLocaleString('pt-BR');
       return true;
-    }catch(error){toast('Falha ao salvar na nuvem: '+error.message);return false}
+    }catch(error){toast('Falha ao salvar na nuvem: '+(error.message||'erro desconhecido'));return false}
   }
   saveDemo();return true;
 }
-async function removeItem(id){if(!confirm('Excluir este registro?'))return;const previous=items.slice();items=items.filter(i=>i.id!==id);if(mode==='cloud'&&tablesDB&&user){try{await tablesDB.deleteRow({databaseId:APPWRITE_DATABASE_ID,tableId:APPWRITE_TABLE_ID,rowId:id})}catch(error){items=previous;render();toast('Não foi possível excluir: '+error.message);return}}else saveDemo();render();toast('Registro excluído.')}
-async function loadCloud(){
-  if(!tablesDB||!user)return;
-  try{
-    let all=[],offset=0,batch;
-    do{batch=await tablesDB.listRows({databaseId:APPWRITE_DATABASE_ID,tableId:APPWRITE_TABLE_ID,queries:[Query.equal('owner_id',user.$id),Query.orderDesc('$createdAt'),Query.limit(100),Query.offset(offset)]});all=all.concat(batch.rows||[]);offset+=100}while((batch.rows||[]).length===100);
-    items=all.map(row=>{let payload={};try{payload=JSON.parse(row.payload||'{}')}catch{}return {...payload,id:row.$id,type:row.item_type,title:row.title||payload.title||''}});
-    render();$('#sync-status').textContent=items.length+' registros carregados da nuvem.';
-    updateLocalCount();
-    return items;
-  }catch(error){toast('Não foi possível carregar os dados: '+error.message);throw error}
+async function removeItem(id){
+  if(!confirm('Excluir este registro?'))return;
+  const previous=items.slice();items=items.filter(i=>i.id!==id);
+  if(mode==='cloud'&&db&&user){
+    try{await db.collection('users').doc(user.uid).collection('items').doc(String(id)).delete()}
+    catch(error){items=previous;render();toast('Não foi possível excluir: '+(error.message||'erro desconhecido'));return}
+  }else saveDemo();
+  render();toast('Registro excluído.');
 }
-function updateLocalCount(){let local=[];try{local=JSON.parse(localStorage.getItem(demoKey)||'[]')}catch{}$('#local-count').textContent=local.length+' registros';$('#importLocalBtn').disabled=!user||!local.length;}
+async function loadCloud(){
+  if(!db||!user)return;
+  try{
+    const snapshot=await db.collection('users').doc(user.uid).collection('items').get();
+    items=snapshot.docs.map(doc=>({...doc.data(),id:doc.id}));
+    render();$('#sync-status').textContent=items.length+' registros carregados da nuvem.';
+    updateLocalCount();return items;
+  }catch(error){toast('Não foi possível carregar os dados: '+(error.message||'erro desconhecido'));throw error}
+}
+function updateLocalCount(){
+  let local=[];try{local=JSON.parse(localStorage.getItem(demoKey)||'[]')}catch{}
+  $('#local-count').textContent=local.length+' registros';
+  $('#importLocalBtn').disabled=!user||!local.length;
+}
 async function importLocalData(){
   let local=[];try{local=JSON.parse(localStorage.getItem(demoKey)||'[]')}catch{}
   if(!user||!local.length){toast('Não há dados locais para importar.');return}
   if(!confirm('Importar '+local.length+' registros locais para a conta '+user.email+'? Os dados locais serão preservados.'))return;
-  const cloudItems=items.slice();let imported=0;
+  let imported=0;
   try{
+    const ref=db.collection('users').doc(user.uid).collection('items');
     for(const item of local){
-      const data={owner_id:user.$id,item_type:item.type||'note',title:String(item.title||''),payload:JSON.stringify(item)};
-      await tablesDB.createRow({databaseId:APPWRITE_DATABASE_ID,tableId:APPWRITE_TABLE_ID,rowId:item.id||ID.unique(),data,permissions:[Permission.read(Role.user(user.$id)),Permission.update(Role.user(user.$id)),Permission.delete(Role.user(user.$id))]});imported++;
+      await ref.doc(String(item.id||uid())).set({...item,owner_id:user.uid},{merge:true});
+      imported++;
     }
     await loadCloud();toast(imported+' registros importados. Os dados locais foram mantidos.');
-  }catch(error){await loadCloud().catch(()=>{});toast('Importação parcial: '+imported+' de '+local.length+'. '+error.message)}
+  }catch(error){
+    await loadCloud().catch(()=>{});
+    toast('Importação parcial: '+imported+' de '+local.length+'. '+(error.message||'erro desconhecido'));
+  }
 }
 async function signInOrCreate(){
-  const email=prompt('Informe o e-mail da sua conta Appwrite:');if(!email)return;
+  const email=prompt('Informe seu e-mail:');if(!email)return;
   const cleanEmail=email.trim().toLowerCase();
-  const password=prompt('Informe sua senha:');if(!password)return;
+  const password=prompt('Informe sua senha (mínimo de 6 caracteres):');if(!password)return;
   try{
-    if(!account)throw new Error('A conexão com o Appwrite não foi inicializada. Recarregue a página.');
-    // Evita tentar abrir uma segunda sessão quando já existe uma sessão ativa.
-    try{user=await account.get()}catch{user=null}
-    if(!user){
-      try{
-        await account.createEmailPasswordSession({email:cleanEmail,password});
-      }catch(loginError){
-        if(loginError.code===401){
-          const create=confirm('E-mail ou senha não conferem. Se você JÁ criou sua conta, escolha Cancelar e use “Recuperar senha”. Se ainda NÃO tem conta, deseja cadastrá-la agora?');
-          if(!create){toast('Login não realizado. Se a conta já existe, use “Recuperar senha”.');return}
-          try{
-            await account.create({userId:ID.unique(),email:cleanEmail,password,name:cleanEmail.split('@')[0]});
-          }catch(createError){
-            if(createError.code===409||/already exists|already registered/i.test(createError.message||'')){
-              throw new Error('Este e-mail já possui uma conta. Não crie outra. Use “Recuperar senha” para redefinir a senha.');
-            }
-            throw createError;
-          }
-          await account.createEmailPasswordSession({email:cleanEmail,password});
-        }else{
-          throw loginError;
-        }
-      }
-      user=await account.get();
-    }
-    mode='cloud';setConnected();
+    if(!auth)throw new Error('A conexão com o Firebase não foi inicializada. Recarregue a página.');
     const localBefore=(()=>{try{return JSON.parse(localStorage.getItem(demoKey)||'[]')}catch{return []}})();
+    try{
+      await auth.signInWithEmailAndPassword(cleanEmail,password);
+    }catch(loginError){
+      if(loginError.code==='auth/user-not-found'){
+        const create=confirm('Não existe uma conta com este e-mail. Deseja criar uma conta agora?');
+        if(!create)return;
+        await auth.createUserWithEmailAndPassword(cleanEmail,password);
+      }else if(['auth/wrong-password','auth/invalid-credential','auth/invalid-login-credentials'].includes(loginError.code)){
+        throw new Error('E-mail ou senha incorretos. Se já criou a conta, use “Recuperar senha” para definir uma nova senha.');
+      }else if(loginError.code==='auth/email-already-in-use'){
+        throw new Error('Este e-mail já possui uma conta. Use “Recuperar senha” se não lembrar a senha.');
+      }else throw loginError;
+    }
+    user=auth.currentUser;mode='cloud';setConnected();
     await loadCloud();
-    if(items.length===0&&localBefore.length){if(confirm('Sua conta ainda não possui registros. Deseja importar os '+localBefore.length+' registros deste navegador?'))await importLocalData()}
-    updateLocalCount();toast('Conectado ao Appwrite.');
+    if(items.length===0&&localBefore.length){
+      if(confirm('Sua conta ainda não possui registros. Deseja importar os '+localBefore.length+' registros deste navegador?'))await importLocalData();
+    }
+    updateLocalCount();toast('Conectado ao Firebase. Sincronização ativa.');
   }catch(error){toast('Falha na autenticação: '+(error.message||'erro desconhecido'))}
 }
-function setConnected(){mode='cloud';$('#connection-label').textContent='Sincronizado na nuvem';$('#settings-connection').textContent='Conectado';$('#account-status').textContent='Conectado';$('#user-name').textContent=user?.email||'Conta conectada';$('#avatar').textContent=(user?.email||'M').charAt(0).toUpperCase();$('#sync-status').textContent='Conta conectada. Sincronização ativa.';updateLocalCount()}
-async function disconnect(){try{if(account)await account.deleteSession({sessionId:'current'})}catch(error){}user=null;mode='demo';loadDemo();$('#connection-label').textContent='Modo local';$('#settings-connection').textContent='Modo local';$('#account-status').textContent='Desconectado';$('#user-name').textContent='Meu espaço';$('#avatar').textContent='M';$('#sync-status').textContent='Os dados estão armazenados neste navegador.';updateLocalCount();render();toast('Sessão encerrada.')}
-async function recoverPassword(){const email=prompt('Informe o e-mail cadastrado para receber o link de recuperação:');if(!email)return;try{if(!account)throw new Error('A conexão com o Appwrite não foi inicializada. Recarregue a página.');await account.createRecovery({email:email.trim().toLowerCase(),url:window.location.origin+window.location.pathname});toast('Solicitação enviada. Verifique sua caixa de entrada e a pasta de spam.')}catch(error){toast('Não foi possível solicitar a recuperação: '+error.message)}}
-async function checkRecoveryLink(){const params=new URLSearchParams(location.search),userId=params.get('userId'),secret=params.get('secret');if(!userId||!secret)return;const password=prompt('Digite a nova senha (mínimo de 8 caracteres):');if(!password)return;try{await account.updateRecovery({userId,secret,password,passwordAgain:password});history.replaceState({},document.title,location.pathname);toast('Senha atualizada. Entre novamente.')}catch(error){toast('Link inválido ou expirado: '+error.message)}}
-async function syncNow(){if(!user){toast('Entre na sua conta para sincronizar.');return}await loadCloud();toast('Sincronização concluída.')}
+function setConnected(){
+  mode='cloud';$('#connection-label').textContent='Sincronizado na nuvem';
+  $('#settings-connection').textContent='Conectado';$('#account-status').textContent='Conectado';
+  $('#user-name').textContent=user?.email||'Conta conectada';
+  $('#avatar').textContent=(user?.email||'M').charAt(0).toUpperCase();
+  $('#sync-status').textContent='Conta conectada. Sincronização ativa.';updateLocalCount();
+}
+async function disconnect(){
+  try{if(auth)await auth.signOut()}catch(error){}
+  user=null;mode='demo';loadDemo();
+  $('#connection-label').textContent='Modo local';$('#settings-connection').textContent='Modo local';
+  $('#account-status').textContent='Desconectado';$('#user-name').textContent='Meu espaço';
+  $('#avatar').textContent='M';$('#sync-status').textContent='Os dados estão armazenados neste navegador.';
+  updateLocalCount();render();toast('Sessão encerrada.');
+}
+async function recoverPassword(){
+  const email=prompt('Informe o e-mail cadastrado para receber o link de recuperação:');if(!email)return;
+  try{
+    if(!auth)throw new Error('A conexão com o Firebase não foi inicializada. Recarregue a página.');
+    await auth.sendPasswordResetEmail(email.trim().toLowerCase());
+    toast('E-mail de recuperação enviado. Verifique também a pasta de spam.');
+  }catch(error){toast('Não foi possível solicitar a recuperação: '+(error.message||'erro desconhecido'))}
+}
+async function syncNow(){
+  if(!user){toast('Entre na sua conta para sincronizar.');return}
+  await loadCloud();toast('Sincronização concluída.');
+}
 function getActiveGroceryListId(){let active=items.find(i=>i.type==='grocery'&&i.list_id);return active?.list_id||'lista-'+today()}
 function render(){renderOverview();renderTasks('house');renderTasks('work');renderShopping();renderGrocery();renderCalendar();renderRoutines();renderGoals();renderNotes();renderHistory();renderReports()}
 function openTaskRow(x){return `<div class="task-row ${x.status==='done'?'task-done':''}"><button class="check ${x.status==='done'?'done':''}" data-toggle="${x.id}">${x.status==='done'?'✓':''}</button><div class="task-main"><strong>${esc(x.title)}</strong><small>${areaNames[x.type]||''} · ${x.date?dateBR(x.date):'Sem prazo'} ${x.time?'· '+x.time:''}</small></div><span class="pill ${x.priority||''}">${priorityName(x.priority)}</span><button class="mini-btn" data-edit="${x.id}">✎</button></div>`}
@@ -314,7 +355,28 @@ document.addEventListener('click',e=>{let p=e.target.closest('[data-page]');if(p
 $('#quickTask').onclick=()=>openModal('house');$('#quickShopping').onclick=()=>openModal('shopping');$('#calendarAdd').onclick=()=>openModal('house');$('#closeModal').onclick=$('#cancelModal').onclick=()=>$('#modalBackdrop').classList.remove('open');$('#themeBtn').onclick=()=>setTheme(document.documentElement.dataset.theme==='dark'?'light':'dark');$('#menuBtn').onclick=()=>$('#sidebar').classList.toggle('open');$('#prevMonth').onclick=()=>{calendarDate.setMonth(calendarDate.getMonth()-1);renderCalendar()};$('#nextMonth').onclick=()=>{calendarDate.setMonth(calendarDate.getMonth()+1);renderCalendar()};$('#new-grocery-list').onclick=()=>{groceryListId='lista-'+uid();toast('Nova lista criada. Adicione os produtos.')};$('#repeat-grocery').onclick=()=>{let old=items.filter(x=>x.type==='grocery').slice(-30);if(!old.length){toast('Não há lista anterior para repetir.');return}let id='lista-'+uid();old.forEach(x=>{let n={...x,id:uid(),list_id:id,status:'pending',paid:0,created_at:new Date().toISOString()};items.unshift(n);persist(n,false)});groceryListId=id;render();toast('Lista anterior copiada.')};
 ['house','work'].forEach(a=>{$('#search-'+a).addEventListener('input',()=>renderTasks(a));$('#filter-'+a).addEventListener('change',()=>renderTasks(a))});['shopping','grocery'].forEach(a=>{$('#search-'+a).addEventListener('input',a==='shopping'?renderShopping:renderGrocery)});$('#filter-shopping').onchange=renderShopping;$('#history-filter').onchange=renderHistory;
 $('#authBtn').onclick=signInOrCreate;$('#signOutBtn').onclick=disconnect;$('#recoverBtn').onclick=recoverPassword;$('#syncNowBtn').onclick=syncNow;$('#importLocalBtn').onclick=importLocalData;
-async function boot(){initTheme();loadDemo();$('#date-label').textContent=new Date().toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'});let saved=localStorage.getItem('organizador-theme-choice');if(saved)setTheme(saved);updateLocalCount();render();try{initAppwrite();await checkRecoveryLink();try{user=await account.get();mode='cloud';setConnected();await loadCloud()}catch(error){user=null;mode='demo'}}catch(error){console.error(error);toast(error.message)}}
+async function boot(){
+  initTheme();loadDemo();
+  $('#date-label').textContent=new Date().toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'});
+  let saved=localStorage.getItem('organizador-theme-choice');if(saved)setTheme(saved);
+  updateLocalCount();render();
+  try{
+    initFirebase();
+    auth.onAuthStateChanged(async firebaseUser=>{
+      if(firebaseUser){
+        user=firebaseUser;mode='cloud';setConnected();
+        try{await loadCloud()}catch(error){console.error(error)}
+      }else{
+        user=null;mode='demo';loadDemo();
+        $('#connection-label').textContent='Modo local';
+        $('#settings-connection').textContent='Modo local';
+        $('#account-status').textContent='Desconectado';
+        $('#user-name').textContent='Meu espaço';$('#avatar').textContent='M';
+        updateLocalCount();render();
+      }
+    });
+  }catch(error){console.error(error);toast(error.message)}
+}
 boot();
 </script>
 </body></html>
