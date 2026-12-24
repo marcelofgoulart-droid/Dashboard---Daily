@@ -335,7 +335,7 @@ async function syncNow(){
   await loadCloud();toast('Sincronização concluída.');
 }
 function getActiveGroceryListId(){let active=items.find(i=>i.type==='grocery'&&i.list_id);return active?.list_id||'lista-'+today()}
-function render(){renderOverview();renderTasks('house');renderTasks('work');renderShopping();renderGrocery();renderCalendar();renderRoutines();renderGoals();renderNotes();renderHistory();renderReports()}
+function render(){renderOverview();renderTasks('house');renderTasks('work');renderShopping();renderGrocery();renderCalendar();renderRoutines();renderGoals();renderNotes();renderHistory()}
 function openTaskRow(x){return `<div class="task-row ${x.status==='done'?'task-done':''}"><button class="check ${x.status==='done'?'done':''}" data-toggle="${x.id}">${x.status==='done'?'✓':''}</button><div class="task-main"><strong>${esc(x.title)}</strong><small>${areaNames[x.type]||''} · ${x.date?dateBR(x.date):'Sem prazo'} ${x.time?'· '+x.time:''}</small></div><span class="pill ${x.priority||''}">${priorityName(x.priority)}</span><button class="mini-btn" data-edit="${x.id}">✎</button></div>`}
 function priorityName(p){return ({urgent:'Urgente',high:'Alta',medium:'Média',low:'Baixa'})[p]||'Normal'}
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
