@@ -9,7 +9,7 @@
 <title>Meu Organizador</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650;700;750;800&display=swap" rel="stylesheet">
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
@@ -255,6 +255,103 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
   .card-head{align-items:flex-start}
   .form-grid{grid-template-columns:1fr}
   .form-group.full{grid-column:auto}
+}
+
+
+
+/* Sistema tipográfico ampliado — referência USWDS, Atlassian e Fluent */
+:root{
+  --type-body:16px;
+  --type-secondary:14px;
+  --type-meta:13px;
+}
+html{font-size:16px}
+body,
+button,input,select,textarea{
+  font-family:'Inter',system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif !important;
+}
+body{font-size:16px !important;line-height:1.6 !important;letter-spacing:0}
+h1,h2,h3,h4,.brand strong,.stat .value,.modal-head h2,.setup h2{
+  font-family:'Inter',system-ui,sans-serif !important;
+  letter-spacing:-.025em;
+}
+.page-title{font-size:32px !important;line-height:1.2}
+.eyebrow{font-size:13px !important;letter-spacing:.08em}
+.brand strong{font-size:18px !important}
+.brand small,.nav-label{font-size:12px !important}
+.nav button{font-size:15px !important;line-height:1.45;padding-top:12px;padding-bottom:12px}
+.profile strong{font-size:14px !important}
+.profile small{font-size:13px !important}
+.btn{font-size:15px !important;line-height:1.4;min-height:44px;padding:11px 16px}
+.btn.iconbtn{font-size:19px !important}
+.card-head h3{font-size:18px !important;line-height:1.35}
+.stat .label{font-size:14px !important;line-height:1.4}
+.stat .value{font-size:31px !important}
+.stat .hint{font-size:13px !important}
+.text-btn{font-size:14px !important}
+.progress-meta{font-size:13px !important}
+.task-main strong,.grocery-item .name strong,.table-item strong{
+  font-size:16px !important;line-height:1.45 !important;font-weight:650
+}
+.task-main small,.grocery-item .name small,.table-item small{
+  font-size:14px !important;line-height:1.5 !important
+}
+.category-tile strong{font-size:16px !important;line-height:1.4}
+.category-tile small{font-size:14px !important;line-height:1.45}
+.pill{font-size:13px !important;padding:6px 10px}
+.field,.search,.form-group input,.form-group select,.form-group textarea,
+.auth-form input{font-size:15px !important;line-height:1.45;min-height:46px}
+.form-group label,.auth-form label{font-size:14px !important;line-height:1.4}
+.table-head{font-size:12px !important;line-height:1.4}
+.table-head,.table-item{padding-top:16px;padding-bottom:16px}
+.weekday{font-size:13px !important}
+.daynum{font-size:15px !important}
+.event-dot{font-size:12px !important;line-height:1.4}
+.kanban-title{font-size:15px !important}
+.kanban-card strong{font-size:15px !important;line-height:1.45}
+.kanban-card small{font-size:13px !important}
+.empty{font-size:15px !important;line-height:1.65}
+.empty b{font-size:17px !important}
+.notice{font-size:14px !important;line-height:1.65}
+.codebox{font-size:13px !important;line-height:1.65}
+.subtabs button{font-size:14px !important}
+.auth-brand strong{font-size:20px !important}
+.auth-brand small,.auth-kicker{font-size:12px !important}
+.auth-intro h1{font-size:30px !important;line-height:1.2}
+.auth-intro p{font-size:16px !important;line-height:1.65}
+.auth-feedback,.auth-link,.auth-security{font-size:14px !important;line-height:1.55}
+.bottom-nav button{font-size:12px !important}
+
+/* Evita que textos auxiliares permaneçam excessivamente reduzidos. */
+.sidebar small,.main small,.content small{letter-spacing:0}
+@media(max-width:1100px){
+  .page-title{font-size:30px !important}
+}
+@media(max-width:720px){
+  body{font-size:15px !important}
+  .main{padding:20px 16px 88px}
+  .page-title{font-size:27px !important}
+  .eyebrow{font-size:12px !important}
+  .btn{font-size:14px !important;min-height:43px;padding:10px 13px}
+  .card{padding:17px}
+  .card-head h3{font-size:17px !important}
+  .task-main strong,.grocery-item .name strong,.table-item strong{font-size:15px !important}
+  .task-main small,.grocery-item .name small,.table-item small{font-size:13px !important}
+  .category-tile strong{font-size:15px !important}
+  .category-tile small{font-size:13px !important}
+  .field,.search,.form-group input,.form-group select,.form-group textarea{font-size:15px !important;min-height:44px}
+  .weekday{font-size:12px !important}
+  .daynum{font-size:14px !important}
+  .event-dot{font-size:11px !important}
+  .table-head{font-size:11px !important}
+  .bottom-nav button{font-size:11px !important}
+}
+@media(max-width:420px){
+  .page-title{font-size:25px !important}
+  .main{padding-left:13px;padding-right:13px}
+  .card{padding:15px}
+  .card-head h3{font-size:16px !important}
+  .btn{font-size:13px !important}
 }
 
 </style>
