@@ -498,6 +498,12 @@ h1,h2,h3,h4,.brand strong,.stat .value,.modal-head h2,.setup h2{
   #page-overview .overview-dashboard-grid #upcoming-list{max-height:190px !important}
 }
 
+
+/* Tarefas Casa/Trabalho: atividade em formato de balão clicável */
+.task-bubble{display:inline-flex;align-items:center;max-width:100%;text-align:left;border:1px solid var(--line);border-radius:999px;padding:9px 14px;background:var(--surface2);color:var(--text);font:600 13px Inter,system-ui,sans-serif;cursor:pointer;transition:background .15s,border-color .15s,opacity .15s}
+.task-bubble:hover{border-color:var(--primary);background:var(--surface)}
+.task-bubble.is-complete{background:var(--surface);border-color:var(--green);color:var(--muted);text-decoration:line-through;opacity:.78}
+.kanban-card .task-bubble{width:100%;border-radius:14px}
 </style>
 </head>
 <body>
@@ -686,8 +692,8 @@ if(type==='house'){
   field('status','Status',x?.status||'todo','select',[['todo','A fazer'],['doing','Em andamento'],['waiting','Aguardando'],['done','Concluída']]);
 }else if(isTask){
   field('category','Categoria',x?.category||'Demandas','select',['Demandas administrativas','Reuniões','Documentos e processos','Eventos','Relatórios','Providências','Acompanhamentos','Projetos','Outros'].map(a=>[a,a]));
-  field('priority','Prioridade',x?.priority||'medium','select',[['low','Baixa'],['medium','Média'],['high','Alta'],['urgent','Urgente']]);
-  field('date','Data',x?.date||today(),'date');field('time','Horário',x?.time||'','time');
+  field('priority','Prioridade',x?.priority||(type==='work'?'none':'medium'),'select',type==='work'?[['none','Sem prioridade'],['low','Baixa'],['medium','Média'],['high','Alta'],['urgent','Urgente']]:[['low','Baixa'],['medium','Média'],['high','Alta'],['urgent','Urgente']]);
+  field('date','Data',x?.date||(type==='work'?'':today()),'date');field('time','Horário',x?.time||'','time');
   field('status','Status',x?.status||'todo','select',[['todo','A fazer'],['doing','Em andamento'],['waiting','Aguardando'],['done','Concluída']]);
   field('recurrence','Recorrência',x?.recurrence||'none','select',[['none','Sem recorrência'],['daily','Diária'],['weekly','Semanal'],['monthly','Mensal'],['yearly','Anual']]);
   if(type==='work'){field('responsible','Responsável',x?.responsible||'');field('reference','Processo / referência',x?.reference||'');}
@@ -847,7 +853,7 @@ function classifyGroceryProduct(name){
 function getActiveGroceryListId(){let active=items.find(i=>i.type==='grocery'&&i.list_id);return active?.list_id||'lista-'+today()}
 function render(){renderOverview();renderTasks('house');renderTasks('work');renderShopping();renderGrocery();renderCalendar();renderRoutines();renderGoals();renderNotes();renderHistory()}
 function openTaskRow(x){return `<div class="task-row ${x.status==='done'?'task-done':''}"><button class="check ${x.status==='done'?'done':''}" data-toggle="${x.id}">${x.status==='done'?'✓':''}</button><div class="task-main"><strong>${esc(x.title)}</strong><small>${areaNames[x.type]||''} · ${x.date?dateBR(x.date):'Sem prazo'} ${x.time?'· '+x.time:''}</small></div><span class="pill ${x.priority||''}">${priorityName(x.priority)}</span><button class="mini-btn" data-edit="${x.id}">✎</button></div>`}
-function priorityName(p){return ({urgent:'Urgente',high:'Alta',medium:'Média',low:'Baixa'})[p]||'Normal'}
+function priorityName(p){return ({urgent:'Urgente',high:'Alta',medium:'Média',low:'Baixa',none:'Sem prioridade'})[p]||'Sem prioridade'}
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function renderOverview(){
   let tasks=items.filter(x=>['house','work'].includes(x.type));
@@ -875,14 +881,18 @@ function renderOverview(){
 }
 function renderTasks(area){
   let arr=items.filter(x=>x.type===area),q=($('#search-'+area)?.value||'').toLowerCase(),filter=$('#filter-'+area)?.value||'all';
-  arr=arr.filter(x=>String(x.title||'').toLowerCase().includes(q)&&(filter==='all'||x.status===filter));
+  const now=Date.now(),completionWindow=90*60*1000;
+  arr=arr.filter(x=>{
+    const completedExpired=x.status==='done'&&x.completed_at&&now-Date.parse(x.completed_at)>=completionWindow;
+    return !completedExpired&&String(x.title||'').toLowerCase().includes(q)&&(filter==='all'||x.status===filter);
+  });
   const target=$('#'+area+'-list');
   if(area==='house'){
     if(views[area]==='kanban'){
       const cols=[['todo','A fazer'],['doing','Em andamento'],['waiting','Aguardando'],['done','Concluídas']];
-      target.innerHTML='<div class="kanban">'+cols.map(([status,label])=>`<div class="kanban-col"><div class="kanban-title">${label}<span>${arr.filter(x=>x.status===status).length}</span></div>${arr.filter(x=>x.status===status).map(x=>`<div class="kanban-card"><strong>${esc(x.title)}</strong><div style="text-align:right;margin-top:7px"><button class="mini-btn" data-edit="${x.id}">Editar</button></div></div>`).join('')}</div>`).join('')+'</div>';
+      target.innerHTML='<div class="kanban">'+cols.map(([status,label])=>`<div class="kanban-col"><div class="kanban-title">${label}<span>${arr.filter(x=>x.status===status).length}</span></div>${arr.filter(x=>x.status===status).map(x=>`<div class="kanban-card"><button class="task-bubble ${x.status==='done'?'is-complete':''}" data-toggle="${x.id}" title="${x.status==='done'?'Reabrir atividade':'Concluir atividade'}">${x.status==='done'?'✓ ':''}${esc(x.title)}</button><div style="text-align:right;margin-top:7px"><button class="mini-btn" data-edit="${x.id}">Editar</button></div></div>`).join('')}</div>`).join('')+'</div>';
     }else{
-      target.innerHTML=arr.length?`<div class="card table-card"><div class="table-head" style="grid-template-columns:minmax(0,2fr) 1fr auto"><span>Atividade</span><span>Status</span><span>Ações</span></div>${arr.map(x=>`<div class="table-item" style="grid-template-columns:minmax(0,2fr) 1fr auto"><div><strong>${esc(x.title)}</strong></div><div><span class="pill ${x.status==='done'?'low':x.status==='waiting'?'medium':''}">${statusName(x.status)}</span></div><div class="row-actions"><button class="mini-btn" data-toggle="${x.id}" title="Alterar status">✓</button><button class="mini-btn" data-edit="${x.id}" title="Editar">✎</button><button class="mini-btn" data-delete="${x.id}" title="Excluir">×</button></div></div>`).join('')}</div>`:'<div class="card empty">Nenhuma atividade cadastrada.<b>Adicione sua primeira tarefa.</b></div>';
+      target.innerHTML=arr.length?`<div class="card table-card"><div class="table-head" style="grid-template-columns:minmax(0,2fr) 1fr auto"><span>Atividade</span><span>Status</span><span>Ações</span></div>${arr.map(x=>`<div class="table-item" style="grid-template-columns:minmax(0,2fr) 1fr auto"><div><button class="task-bubble ${x.status==='done'?'is-complete':''}" data-toggle="${x.id}" title="${x.status==='done'?'Reabrir atividade':'Concluir atividade'}">${x.status==='done'?'✓ ':''}${esc(x.title)}</button></div><div><span class="pill ${x.status==='done'?'low':x.status==='waiting'?'medium':''}">${statusName(x.status)}</span></div><div class="row-actions"><button class="mini-btn" data-edit="${x.id}" title="Editar">✎</button><button class="mini-btn" data-delete="${x.id}" title="Excluir">×</button></div></div>`).join('')}</div>`:'<div class="card empty">Nenhuma atividade cadastrada.<b>Adicione sua primeira tarefa.</b></div>';
     }
     return;
   }
@@ -890,7 +900,7 @@ function renderTasks(area){
     let cols=[['todo','A fazer'],['doing','Em andamento'],['waiting','Aguardando'],['done','Concluídas']];
     target.innerHTML='<div class="kanban">'+cols.map(([status,label])=>`<div class="kanban-col"><div class="kanban-title">${label}<span>${arr.filter(x=>x.status===status).length}</span></div>${arr.filter(x=>x.status===status).map(x=>`<div class="kanban-card"><strong>${esc(x.title)}</strong><small>${dateBR(x.date)} · ${priorityName(x.priority)}</small><div style="text-align:right;margin-top:7px"><button class="mini-btn" data-edit="${x.id}">Editar</button></div></div>`).join('')}</div>`).join('')+'</div>';
   }else{
-    target.innerHTML=arr.length?`<div class="card table-card"><div class="table-head"><span>Atividade</span><span>Categoria</span><span>Prazo</span><span>Status</span><span>Ações</span></div>${arr.map(x=>`<div class="table-item"><div><strong>${esc(x.title)}</strong><small>${esc(x.description||'')}</small></div><div>${esc(x.category||'—')}</div><div>${dateBR(x.date)}</div><div><span class="pill ${x.status==='done'?'low':x.status==='waiting'?'medium':''}">${statusName(x.status)}</span></div><div class="row-actions"><button class="mini-btn" data-toggle="${x.id}" title="Concluir">✓</button><button class="mini-btn" data-edit="${x.id}" title="Editar">✎</button><button class="mini-btn" data-delete="${x.id}" title="Excluir">×</button></div></div>`).join('')}</div>`:'<div class="card empty">Nenhuma atividade cadastrada.<b>Adicione sua primeira tarefa.</b></div>';
+    target.innerHTML=arr.length?`<div class="card table-card"><div class="table-head"><span>Atividade</span><span>Categoria</span><span>Prazo</span><span>Status</span><span>Ações</span></div>${arr.map(x=>`<div class="table-item"><div><button class="task-bubble ${x.status==='done'?'is-complete':''}" data-toggle="${x.id}" title="${x.status==='done'?'Reabrir atividade':'Concluir atividade'}">${x.status==='done'?'✓ ':''}${esc(x.title)}</button><small>${esc(x.description||'')}</small></div><div>${esc(x.category||'—')}</div><div>${dateBR(x.date)}</div><div><span class="pill ${x.status==='done'?'low':x.status==='waiting'?'medium':''}">${statusName(x.status)}</span></div><div class="row-actions"><button class="mini-btn" data-edit="${x.id}" title="Editar">✎</button><button class="mini-btn" data-delete="${x.id}" title="Excluir">×</button></div></div>`).join('')}</div>`:'<div class="card empty">Nenhuma atividade cadastrada.<b>Adicione sua primeira tarefa.</b></div>';
   }
 }
 function statusName(s){return ({todo:'A fazer',doing:'Em andamento',waiting:'Aguardando',done:'Concluída',pending:'Pendente',bought:'Comprado'})[s]||s||'A fazer'}
@@ -913,7 +923,13 @@ function renderRoutines(){let a=items.filter(x=>x.type==='routine');$('#routines
 function renderGoals(){let a=items.filter(x=>x.type==='goal');$('#goals-list').innerHTML=a.length?a.map(x=>`<div class="card"><div class="card-head"><h3>${esc(x.title)}</h3><button class="mini-btn" data-edit="${x.id}">✎</button></div><p class="muted">${esc(x.category||'')}</p><div class="progress-meta"><span>Progresso</span><b>${Math.max(0,Math.min(100,Number(x.progress)||0))}%</b></div><div class="progressline"><span style="width:${Math.min(100,Number(x.progress)||0)}%"></span></div><small class="muted">Prazo: ${dateBR(x.date)}</small><button class="mini-btn" data-delete="${x.id}" style="float:right">Excluir</button></div>`).join(''):'<div class="card empty">Nenhuma meta cadastrada.</div>'}
 function renderNotes(){let a=items.filter(x=>x.type==='note');$('#notes-list').innerHTML=a.length?a.map(x=>`<div class="card"><div class="card-head"><h3>${esc(x.title)}</h3><div><button class="mini-btn" data-edit="${x.id}">✎</button><button class="mini-btn" data-delete="${x.id}">×</button></div></div><p class="muted">${esc(x.description||'')}</p><small class="muted">${esc(x.category||'Geral')}</small></div>`).join(''):'<div class="card empty">Nenhuma anotação cadastrada.</div>'}
 function renderHistory(){let a=items.filter(x=>['house','work'].includes(x.type)&&x.status==='done'),f=$('#history-filter')?.value||'all';if(f!=='all')a=a.filter(x=>x.type===f);$('#history-list').innerHTML=a.length?'<div class="card table-card">'+a.map(x=>`<div class="table-item" style="grid-template-columns:2fr 1fr 1fr"><div><strong>${esc(x.title)}</strong></div><div>${areaNames[x.type]}</div><div>${dateBR(x.date)}</div></div>`).join('')+'</div>':'<div class="card empty">Ainda não há atividades concluídas.</div>'}
-function toggleTask(id){let x=items.find(i=>i.id===id);if(!x)return;x.status=x.status==='done'?'todo':'done';x.completed_at=x.status==='done'?new Date().toISOString():null;persist(x,true).then(render)}
+function toggleTask(id){
+  let x=items.find(i=>i.id===id);if(!x)return;
+  x.status=x.status==='done'?'todo':'done';
+  if(x.status==='done')x.completed_at=new Date().toISOString();
+  else delete x.completed_at;
+  persist(x,true).then(render);
+}
 async function clearGroceryList(){
   const targets=items.filter(x=>x.type==='grocery'&&(groceryListId==='active'||x.list_id===groceryListId));
   if(!targets.length){toast('A lista já está vazia.');return}
@@ -978,7 +994,7 @@ async function boot(){
   setAuthScreen(true);
   $('#date-label').textContent=new Date().toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'});
   updateLocalCount();render();
-  setInterval(cleanupExpiredGroceryItems,30000);
+  setInterval(cleanupExpiredGroceryItems,30000);setInterval(()=>{if(currentPage==='house'||currentPage==='work')renderTasks(currentPage)},30000);
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)cleanupExpiredGroceryItems()});
   try{
     initFirebase();
