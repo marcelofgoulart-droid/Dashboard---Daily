@@ -504,6 +504,11 @@ h1,h2,h3,h4,.brand strong,.stat .value,.modal-head h2,.setup h2{
 .task-bubble:hover{border-color:var(--primary);background:var(--surface)}
 .task-bubble.is-complete{background:var(--surface);border-color:var(--green);color:var(--muted);text-decoration:line-through;opacity:.78}
 .kanban-card .task-bubble{width:100%;border-radius:14px}
+
+/* Ações do Kanban de Trabalho */
+.kanban-card .task-bubble{position:relative;z-index:2;width:100%;cursor:pointer;pointer-events:auto}
+.kanban-actions{display:flex;justify-content:flex-end;gap:6px;margin-top:8px;position:relative;z-index:2}
+.kanban-actions button{cursor:pointer;pointer-events:auto}
 </style>
 </head>
 <body>
@@ -898,7 +903,7 @@ function renderTasks(area){
   }
   if(views[area]==='kanban'){
     let cols=[['todo','A fazer'],['doing','Em andamento'],['waiting','Aguardando'],['done','Concluídas']];
-    target.innerHTML='<div class="kanban">'+cols.map(([status,label])=>`<div class="kanban-col"><div class="kanban-title">${label}<span>${arr.filter(x=>x.status===status).length}</span></div>${arr.filter(x=>x.status===status).map(x=>`<div class="kanban-card"><strong>${esc(x.title)}</strong><small>${dateBR(x.date)} · ${priorityName(x.priority)}</small><div style="text-align:right;margin-top:7px"><button class="mini-btn" data-edit="${x.id}">Editar</button></div></div>`).join('')}</div>`).join('')+'</div>';
+    target.innerHTML='<div class="kanban">'+cols.map(([status,label])=>`<div class="kanban-col"><div class="kanban-title">${label}<span>${arr.filter(x=>x.status===status).length}</span></div>${arr.filter(x=>x.status===status).map(x=>`<div class="kanban-card"><button type="button" class="task-bubble ${x.status==='done'?'is-complete':''}" data-toggle="${x.id}" title="${x.status==='done'?'Reabrir atividade':'Concluir atividade'}">${x.status==='done'?'✓ ':''}${esc(x.title)}</button><small>${x.date?dateBR(x.date):'Sem prazo'}${x.time?' · '+esc(x.time):''} · ${priorityName(x.priority)}</small><div class="kanban-actions"><button type="button" class="mini-btn" data-edit="${x.id}" title="Editar tarefa">✎ Editar</button><button type="button" class="mini-btn" data-delete="${x.id}" title="Excluir tarefa">× Excluir</button></div></div>`).join('')}</div>`).join('')+'</div>';
   }else{
     target.innerHTML=arr.length?`<div class="card table-card"><div class="table-head"><span>Atividade</span><span>Categoria</span><span>Prazo</span><span>Status</span><span>Ações</span></div>${arr.map(x=>`<div class="table-item"><div><button class="task-bubble ${x.status==='done'?'is-complete':''}" data-toggle="${x.id}" title="${x.status==='done'?'Reabrir atividade':'Concluir atividade'}">${x.status==='done'?'✓ ':''}${esc(x.title)}</button><small>${esc(x.description||'')}</small></div><div>${esc(x.category||'—')}</div><div>${dateBR(x.date)}</div><div><span class="pill ${x.status==='done'?'low':x.status==='waiting'?'medium':''}">${statusName(x.status)}</span></div><div class="row-actions"><button class="mini-btn" data-edit="${x.id}" title="Editar">✎</button><button class="mini-btn" data-delete="${x.id}" title="Excluir">×</button></div></div>`).join('')}</div>`:'<div class="card empty">Nenhuma atividade cadastrada.<b>Adicione sua primeira tarefa.</b></div>';
   }
