@@ -521,6 +521,9 @@ h1,h2,h3,h4,.brand strong,.stat .value,.modal-head h2,.setup h2{
 .grocery-category .grocery-item{border-bottom:1px solid var(--line)}
 .grocery-category .grocery-item:last-child{border-bottom:0}
 @media(max-width:600px){.grocery-quick-add{align-items:stretch;flex-direction:column}.grocery-quick-add .btn{width:100%}}
+
+/* Ocultar ações globais na aba Supermercado: o atributo hidden sozinho pode ser sobrescrito pelo display dos botões */
+#quickShopping[hidden],#quickTask[hidden]{display:none!important}
 </style>
 </head>
 <body>
@@ -699,8 +702,8 @@ function switchPage(p){
   $$('[data-page]').forEach(x=>x.classList.toggle('active',x.dataset.page===p));
   $('#page-title').textContent=titles[p]||p;
   const quickShopping=$('#quickShopping'),quickTask=$('#quickTask');
-  if(quickShopping)quickShopping.hidden=p==='grocery';
-  if(quickTask)quickTask.hidden=p==='grocery';
+  if(quickShopping){quickShopping.hidden=p==='grocery';quickShopping.style.display=p==='grocery'?'none':'';}
+  if(quickTask){quickTask.hidden=p==='grocery';quickTask.style.display=p==='grocery'?'none':'';}
   $('#sidebar').classList.remove('open');
   render();
 }
@@ -1060,7 +1063,7 @@ async function boot(){
   $('#authRecover').onclick=recoverPassword;
   $('#authPassword').addEventListener('input',()=>{if($('#authFeedback').textContent){$('#authFeedback').textContent='';$('#authFeedback').style.color='var(--red)'}});
   setAuthScreen(true);
-  $('#date-label').textContent=new Date().toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'});if(currentPage==='grocery'){if($('#quickShopping'))$('#quickShopping').hidden=true;if($('#quickTask'))$('#quickTask').hidden=true;}
+  $('#date-label').textContent=new Date().toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'});if(currentPage==='grocery'){if($('#quickShopping')){$('#quickShopping').hidden=true;$('#quickShopping').style.display='none'}if($('#quickTask')){$('#quickTask').hidden=true;$('#quickTask').style.display='none'}}
   updateLocalCount();render();
   setInterval(cleanupExpiredGroceryItems,30000);setInterval(()=>{if(currentPage==='house'||currentPage==='work')renderTasks(currentPage)},30000);
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)cleanupExpiredGroceryItems()});
