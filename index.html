@@ -524,6 +524,9 @@ h1,h2,h3,h4,.brand strong,.stat .value,.modal-head h2,.setup h2{
 
 /* Ocultar ações globais na aba Supermercado: o atributo hidden sozinho pode ser sobrescrito pelo display dos botões */
 #quickShopping[hidden],#quickTask[hidden]{display:none!important}
+
+/* Lista de supermercado sem agrupamento por categoria */
+.grocery-category,.grocery-category-head{display:contents}
 </style>
 </head>
 <body>
@@ -948,26 +951,18 @@ function renderGrocery(){
   $('#grocery-progress').textContent=bought+' / '+arr.length;
   $('#grocery-summary').textContent=pending+' pendentes · '+bought+' comprados';
   $('#grocery-bar').style.width=(arr.length?bought/arr.length*100:0)+'%';
-  if(!arr.length){
-    $('#grocery-items').innerHTML='<div class="empty">Nenhum produto nesta lista.<b>Digite os produtos no campo acima para adicioná-los rapidamente.</b></div>';
-    return;
-  }
-  const order=['Hortifruti','Carnes e aves','Frios e laticínios','Mercearia','Bebidas','Congelados','Higiene pessoal','Limpeza','Outros'];
-  const categories=[...new Set(arr.map(x=>x.category||classifyGroceryProduct(x.title)))].sort((a,b)=>{
-    const ai=order.indexOf(a),bi=order.indexOf(b);
-    return (ai<0?999:ai)-(bi<0?999:bi)||a.localeCompare(b,'pt-BR');
-  });
+  const pendingItems=arr.filter(x=>x.status!=='bought').sort((a,b)=>String(a.title).localeCompare(String(b.title),'pt-BR'));
+  const boughtItems=arr.filter(x=>x.status==='bought').sort((a,b)=>String(a.title).localeCompare(String(b.title),'pt-BR'));
   const renderItem=x=>`<div class="grocery-item ${x.status==='bought'?'bought':''}">
     <button class="check ${x.status==='bought'?'done':''}" data-grocery="${x.id}" aria-label="${x.status==='bought'?'Marcar como pendente':'Marcar como comprado'}">${x.status==='bought'?'✓':''}</button>
     <div class="name"><strong>${esc(x.title)}</strong><small>${esc(x.quantity||1)} ${esc(x.unit||'un.')}</small></div>
     <button class="mini-btn" data-edit="${x.id}" title="Editar item">✎</button><button class="mini-btn" data-delete="${x.id}" title="Excluir item">×</button>
   </div>`;
-  $('#grocery-items').innerHTML=categories.map(category=>{
-    const group=arr.filter(x=>(x.category||classifyGroceryProduct(x.title))===category);
-    const waiting=group.filter(x=>x.status!=='bought').sort((a,b)=>String(a.title).localeCompare(String(b.title),'pt-BR'));
-    const done=group.filter(x=>x.status==='bought').sort((a,b)=>String(a.title).localeCompare(String(b.title),'pt-BR'));
-    return `<section class="grocery-category"><div class="grocery-category-head"><strong>${esc(category)}</strong><span>${waiting.length} pendentes</span></div>${waiting.map(renderItem).join('')}${done.length?`<div class="grocery-completed-label">Comprados</div>${done.map(renderItem).join('')}`:''}</section>`;
-  }).join('');
+  if(!arr.length){
+    $('#grocery-items').innerHTML='<div class="empty">Nenhum produto nesta lista.<b>Digite os produtos no campo acima para adicioná-los rapidamente.</b></div>';
+    return;
+  }
+  $('#grocery-items').innerHTML=pendingItems.map(renderItem).join('')+(boughtItems.length?`<div class="grocery-completed-label">Comprados</div>${boughtItems.map(renderItem).join('')}`:'');
 }
 async function addGroceryQuick(){
   const input=$('#grocery-quick-input');
